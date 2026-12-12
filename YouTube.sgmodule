@@ -1,0 +1,25 @@
+#!name=YouTube 去广告增强
+#!desc=本机过滤播放器及信息流广告，拦截广告统计。适用于 Clash iOS，需开启 HTTPS 解密。
+#!author=faguomarry-ux
+#!homepage=https://github.com/faguomarry-ux/clash-modules
+#!arguments=日志:off
+#!arguments-desc=填 debug 可在日志中查看响应是否经过过滤，填 off 关闭。
+
+[Rule]
+AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,youtubei.googleapis.com)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,googlevideo.com)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,www.youtube.com)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,m.youtube.com)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,s.youtube.com)),REJECT
+
+[URL Rewrite]
+^https://(?:www|m|s)\.youtube\.com/(?:api/stats/ads|pagead|ptracking)(?:[/?#]|$) - reject
+^https://s\.youtube\.com/api/stats/qoe\?(?:[^#]*&)?adcontext(?:[=&]|$) - reject
+^https://[\w-]+\.googlevideo\.com/(?!videoplayback(?:[/?]|$)|dclk_video_ads|initplayback)[^?]*\?(?:[^#]*&)?oad(?:[=&]|$) - reject
+
+[Script]
+YouTubeApp = type=http-response, pattern=^https://youtubei\.googleapis\.com/youtubei/v1/(?:player|get_watch|browse|next|search|reel/reel_watch_sequence)/?(?:[?#]|$), requires-body=true, binary-body-mode=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/45f21ee45b0091a94bb4fbc751229719d6da0fe9/scripts/youtube.js, argument={{{日志}}}
+YouTubeWeb = type=http-response, pattern=^https://(?:www|m)\.youtube\.com/youtubei/v1/(?:player|get_watch|browse|next|search|reel/reel_watch_sequence)/?(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/45f21ee45b0091a94bb4fbc751229719d6da0fe9/scripts/youtube.js, argument={{{日志}}}
+
+[MITM]
+hostname = %APPEND% youtubei.googleapis.com,www.youtube.com,m.youtube.com,s.youtube.com,-redirector*.googlevideo.com,*.googlevideo.com
