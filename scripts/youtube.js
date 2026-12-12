@@ -1,10 +1,12 @@
 // Clash iOS. Only edit recognized fields. Never decode arbitrary bytes as text.
 (() => {
-  const limit = 4 * 1024 * 1024;
   const remove = Symbol("remove");
   // Player.adPlacements, playbackTracking.pageadViewthroughconversion, adSlots.
   const player = { 7: remove, 9: {18: remove}, 68: remove };
   const endpoint = $request.url.split(/[?#]/)[0].replace(/\/$/, "").split("/").pop();
+  // Match the dedicated playback handler's decoded-body cap. The client may
+  // still enforce a smaller limit before invoking this script.
+  const limit = (endpoint === "get_watch" || endpoint === "player" ? 8 : 4) * 1024 * 1024;
   let format = "none", reason = "无正文";
   let removed = 0;
   const hasAd = bytes => {

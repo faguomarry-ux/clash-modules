@@ -20,6 +20,8 @@
   } catch (_) {
     lines.push("本机记录不可用，请查看 Clash 脚本日志。");
   }
-  $done({title:"YouTube 2.1 · 播放诊断", content: !active ? "将日志设为 debug 后播放视频，再刷新面板。" :
+  if (active && lines.length === 1 && lines[0].startsWith("init "))
+    lines.push("未见播放器响应，请在 Clash 日志中查找 body skipped。");
+  $done({title:"YouTube 2.2 · 播放诊断", content: !active ? "将日志设为 debug 后播放视频，再刷新面板。" :
     lines.join("\n") || "近 5 分钟未记录到播放请求。请检查脚本、解密范围及已跳过。"});
 })();
