@@ -1,0 +1,9 @@
+#!name=VPN 提示优化 · 真实 IP（可选）
+#!desc=请求对部分运营商服务使用真实 DNS 结果。请检查“已跳过”，本项依赖客户端兼容性。无需解密。
+#!author=faguomarry-ux
+#!homepage=https://github.com/faguomarry-ux/clash-modules
+#!arguments=补充主机:easy-login.10099.com.cn
+#!arguments-desc=默认含广电登录。追加主机请保留原值并用英文逗号分隔。仅在需要游戏更新兼容时追加 *-update.xoyocdn.com。若该行被跳过，请查看仓库 DNS 说明。
+# Sources: mieqq/mieqq and LOWERTOP/Shadowrocket-First.
+[General]
+always-real-ip = %APPEND% id6.me,open.e.189.cn,{{{补充主机}}}

@@ -1,0 +1,10 @@
+#!name=VPN 提示优化 · 应用兼容
+#!desc=为指定主机追加跳过系统代理的例外，尝试减少代理兼容性提示。不需要解密，不改变系统 VPN 状态。
+#!author=faguomarry-ux
+#!homepage=https://github.com/faguomarry-ux/clash-modules
+#!arguments=通用主机:www.baidu.com,补充主机:www.163.com
+#!arguments-desc=两项均可编辑。修改时保留仍需要的主机，用英文逗号分隔，不加空格、协议或路径。删除通用站点可能影响依赖该站点的应用。请在详情核对实际生效列表。
+# Sources: mieqq/mieqq skip-proxy-lists and LOWERTOP/Shadowrocket-First VPNdetected.
+# No request blocking, forced DIRECT, HTTPS interception or remote scripts.
+[General]
+skip-proxy = %APPEND% {{{通用主机}}},{{{补充主机}}},gate.lagou.com,www.shanbay.com,wxh.wo.cn,id6.me,yunbusiness.ccb.com,www.abchina.com.cn,login-service.mobile-bank.psbc.com,mobile-bank.psbc.com

@@ -1,8 +1,66 @@
 # Clash iPhone 模块与 HTTPS 解密指南
 
-这里提供 [YouTube 去广告增强](YouTube.sgmodule) 和一个可动手修改的[教学模块](examples/status.sgmodule)。适用于 **Clash iOS 1.0.13 及以上版本**。以下菜单路径以 iPhone 为例。
+这里提供 [VPN 提示优化](#vpn)、[YouTube 去广告增强](YouTube.sgmodule) 和可动手修改的[教学模块](examples/status.sgmodule)。适用于 **Clash iOS 1.0.13 及以上版本**。以下菜单路径以 iPhone 为例。
 
 [安装 YouTube 模块](#install) · [设置 HTTPS 解密](#https) · [验证与排错](#check) · [自己写模块](#write) · [发布到 GitHub](#publish)
+
+<a id="vpn"></a>
+## VPN 提示优化 · iPhone 应用兼容
+
+**先单独试用基础版。** 这组模块用于排查系统代理设置、Fake IP 或网络出口导致的兼容性提示。无需安装证书，也不会改变 iOS 的 VPN 状态。如果应用明确要求关闭 VPN，请按应用要求操作。此时只换节点或改 DNS 通常解决不了问题。
+
+| 何时使用 | 下载链接（长按复制链接） | 改动 |
+| --- | --- | --- |
+| 开启 Clash 后部分应用提示使用代理 | [应用兼容](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/VPN-Compat.sgmodule) | 请求追加 10 个主机的系统代理例外，保留原有路由选择 |
+| 使用 Fake IP 后登录异常 | [真实 IP](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/VPN-RealIP.sgmodule) | 请求对 3 个登录主机返回真实解析结果，不强制直连 |
+| 运营商一键登录仍失败，且允许直连 | [运营商登录直连](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/VPN-Carrier.sgmodule) | 用精确的 `DOMAIN` 规则将 3 个主机指定为 `DIRECT`，会暴露当前网络出口 IP |
+
+**基础版订阅地址**
+
+```text
+https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/VPN-Compat.sgmodule
+```
+
+### 在 iPhone 上验证
+
+1. 先停用同类模块，保持节点、网络和测试应用不变，记录原来的提示。不要同时导入三个模块。
+2. 打开 **Clash → 首页左上角配置名 → 配置中心 → 模块 → ⊕ → 链接**，粘贴基础版地址并添加。
+3. 点 **ⓘ → 常规** 和 **已跳过**，检查 `skip-proxy` 是否被接受。检查原来的例外是否保留，以及是否出现未展开的模板或字面量 `%APPEND%`。若列表异常，停用该模块。Clash 对常规设置只提供部分兼容，应用自身设置优先。
+4. 重连 Clash，完全退出目标应用后再打开。对比原提示、登录及页面加载。问题解决就无需添加其他模块。若无改善，关闭无效项，再按上表一次测试一个选项。
+5. 运营商登录请在对应 SIM 卡的蜂窝数据网络上测试。启用直连版后，在“活动 → 连接”里核对主机和实际出口。直连不会替你从 Wi-Fi 切到蜂窝数据。若公司网络要求统一代理，请勿使用直连版。
+6. 回退时关闭本组模块并重连。模块对所有配置生效，切换配置不会自动关闭它们。若还手动改过 DNS，需另行恢复原配置。
+
+### 主机范围与自定义
+
+| 用途（据上游记录，可能随版本变化） | 主机 |
+| --- | --- |
+| 多个应用使用的通用站点、交管相关 | `www.baidu.com`、`www.163.com` |
+| 拉勾、扇贝、沃小号 | `gate.lagou.com`、`www.shanbay.com`、`wxh.wo.cn` |
+| 建行生活、农行、邮储 | `yunbusiness.ccb.com`、`www.abchina.com.cn`、`login-service.mobile-bank.psbc.com`、`mobile-bank.psbc.com` |
+| 基础版及两个可选版共有 | `id6.me` |
+| 两个可选版另外包含 | `open.e.189.cn`、`easy-login.10099.com.cn` |
+
+- **按主机生效。** 所有访问同一主机的应用都会受到影响。基础版没有强制直连规则。跳过系统代理后，连接仍可能由隧道接管。真实 IP 仅涉及 DNS 结果，也不决定出口。
+- **自定义。** 在基础版详情的“设置”里编辑“通用主机”或“补充主机”。比如把后者改为 `www.163.com,api.example.com`，再用自己的主机替换示例值。只填主机名，避免空条目与宽泛通配符。若要删减固定项，复制[模块原文](VPN-Compat.sgmodule)到“手动”，修改列表并停用原版。手动副本不会跟随链接更新。
+- **保守默认值。** 没有加入上游注释中出现的 Google 域名，没有拒绝银行接口，也没有改写 HTTPS、替换 DNS 服务器或加载远程脚本。游戏更新通配符 `*-update.xoyocdn.com` 默认关闭，需要时可在真实 IP 版“补充主机”原值后追加英文逗号及该项，随后检查客户端是否接受。
+
+### 如果真实 IP 选项被跳过
+
+[Clash 模块文档](https://clash.md/zh/guide/modules)未明确保证 `always-real-ip` 或常规段的 `%APPEND%` 可用。请以设备的“常规”和“已跳过”为准。若只需真实 DNS，且当前配置允许编辑，可按[官方 DNS 文档](https://clash.md/zh/guide/config/dns)检查以下条件。
+
+- `enhanced-mode: redir-host` 已使用真实解析结果，可省略此项。
+- 仅当 `enhanced-mode: fake-ip` 且 `fake-ip-filter-mode: blacklist` 时，将下面三条**合并到现有** `dns.fake-ip-filter` 列表。先备份，不要重复创建 `dns` 键或覆盖已有条目。以下为配置文件 YAML，不能粘贴进模块页。
+- 如果是 `whitelist`，命中的域名才使用 Fake IP。不要照抄下面的列表，也不要为此切换整个过滤模式。
+
+```yaml
+dns:
+  fake-ip-filter:
+    - 'id6.me'
+    - 'open.e.189.cn'
+    - 'easy-login.10099.com.cn'
+```
+
+参考 [mieqq 的跳过代理与真实 IP 列表](https://raw.githubusercontent.com/mieqq/mieqq/master/skip-proxy-lists.sgmodule) 和 [LOWERTOP 的参数化模块](https://raw.githubusercontent.com/LOWERTOP/Shadowrocket-First/main/VPNdetected.sgmodule)。本仓库用 `node test-vpn.cjs` 检查配置范围和参数示例，尚未验证 iPhone 上的实际提示变化。
 
 <a id="install"></a>
 ## 1. 安装 YouTube 去广告增强
