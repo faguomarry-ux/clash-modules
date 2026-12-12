@@ -2,7 +2,11 @@
 (() => {
   const limit = 4 * 1024 * 1024;
   const remove = Symbol("remove");
-  const player = { 7: remove, 68: remove };
+  // Player.adPlacements, playbackTracking.pageadViewthroughconversion, adSlots.
+  const player = { 7: remove, 9: {18: remove}, 68: remove };
+  const endpoint = $request.url.split(/[?#]/)[0].replace(/\/$/, "").split("/").pop();
+  let format = "none", reason = "无正文";
+  let removed = 0;
   const hasAd = bytes => {
     // Look only inside a single feed item, never a whole shelf.
     for (const marker of ["inline_injection_entrypoint_layout.eml", "googleads.g.doubleclick.net/pagead/", "www.youtube.com/pagead/"]) {
@@ -73,7 +77,10 @@
             const part = data.subarray(pos, end);
             const result = rule === remove ? remove :
               typeof rule === "function" ? rule(part) : rewrite(part, rule, depth+1);
-            if (result === remove) chunks.push(data.subarray(start, tagPos));
+            if (result === remove) {
+              removed++;
+              chunks.push(data.subarray(start, tagPos));
+            }
             else if (result && result !== part) chunks.push(data.subarray(start, keyEnd), lengthBytes(result.length), result);
             else { pos = end; break; }
             start = end;
@@ -120,24 +127,52 @@
   }
 
   function filter() {
-    const endpoint = $request.url.split(/[?#]/)[0].replace(/\/$/, "").split("/").pop();
-    const body = $response.body;
-    if (!schemas[endpoint] || !body || Number($response.status || 200) !== 200) return {};
+    const status = Number($response.status ?? $response.statusCode ?? 200);
+    if (!schemas[endpoint] || status !== 200) { reason = "状态异常"; return {}; }
+    const key = $response.bodyBytes != null && typeof $response.bodyBytes !== "string" ? "bodyBytes" : "body";
+    const body = $response[key];
+    if (body == null) return {};
     if (typeof body === "string") {
-      if (body.length > limit || !/^\s*[\[{]/.test(body)) return {};
+      format = "text";
+      if (body.length > limit) { reason = "超限"; return {}; }
+      if (!/^\s*[\[{]/.test(body)) { reason = "非 JSON 文本"; return {}; }
+      format = "JSON";
+      reason = "无匹配";
       const text = cleanJSON(body);
       return text === body ? {} : {body: text};
     }
-    const buffer = body instanceof ArrayBuffer;
-    if (!buffer && !(body instanceof Uint8Array)) return {};
-    if (body.byteLength > limit) return {};
-    const bytes = buffer ? new Uint8Array(body) : body;
-    const result = rewrite(bytes, schemas[endpoint]);
-    return result === bytes ? {} : {body: buffer ? result.buffer : result};
+    const buffer = Object.prototype.toString.call(body) === "[object ArrayBuffer]";
+    const array = Array.isArray(body);
+    const view = ArrayBuffer.isView(body) && body.BYTES_PER_ELEMENT === 1;
+    if (!array && !buffer && !view) { reason = "未知类型"; return {}; }
+    format = key + "/" + (array ? "array" : buffer ? "buffer" : "bytes");
+    if ((array ? body.length : body.byteLength) > limit) { reason = "超限"; return {}; }
+    if (array && !body.every(x => Number.isInteger(x) && x >= 0 && x <= 255)) {
+      reason = "无效字节"; return {};
+    }
+    const bytes = view ? new Uint8Array(body.buffer, body.byteOffset, body.byteLength) : new Uint8Array(body);
+    let result;
+    reason = "无匹配";
+    // Binary mode may deliver JSON in a byte buffer. Never reinterpret arbitrary
+    // protobuf as UTF-8 or convert a lossy string back to protobuf.
+    if ((bytes[0] === 123 || bytes[0] === 91) &&
+        typeof TextDecoder !== "undefined" && typeof TextEncoder !== "undefined") {
+      format += "/JSON";
+      const text = new TextDecoder("utf-8", {fatal:true}).decode(bytes);
+      const changed = cleanJSON(text);
+      if (changed === text) return {};
+      result = new TextEncoder().encode(changed);
+    } else {
+      format += "/proto";
+      result = rewrite(bytes, schemas[endpoint]);
+    }
+    if (result === bytes) return {};
+    return {[key]: buffer ? result.buffer : array ? Array.from(result) : result};
   }
   let patch = {};
-  try { patch = filter(); } catch (_) { /* Leave incompatible responses alone. */ }
+  try { patch = filter(); } catch (_) { reason = "解析失败"; }
   if (typeof $argument !== "undefined" && $argument === "debug")
-    console.log("YouTube " + (patch.body !== undefined ? "已过滤" : "已放行") + " / " + typeof $response.body);
+    console.log("YouTube " + (schemas[endpoint] ? endpoint : "unknown") + " / " + format +
+      " / " + (Object.keys(patch).length ? "已过滤" + (removed ? " " + removed : "") : "已放行 " + reason));
   $done(patch);
 })();
