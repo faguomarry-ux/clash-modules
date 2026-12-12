@@ -41,10 +41,11 @@ console.log(count+" response cases and URL checks passed");
 // Check pinned script URLs and the exact request selector used by Clash.
 const getGit = require("node:child_process").execFileSync;
 const pins = [...moduleText.matchAll(/script-path=https:\/\/raw\.githubusercontent\.com\/faguomarry-ux\/clash-modules\/([a-f0-9]{40})\/(scripts\/[\w-]+\.js)/g)];
-assert.equal(pins.length,3);
+assert.equal(pins.length,4);
 for (const [,rev,file] of pins) assert.equal(getGit("git",["show",rev+":"+file],{encoding:"utf8"}),fs.readFileSync(file,"utf8").replaceAll("\r",""));
 const initLine = moduleText.split(/\r?\n/).find(l=>l.startsWith("YouTubeInit = type=http-request"));
 const initPattern = new RegExp(initLine.match(/pattern=([^,]+)/)[1]);
+assert(initLine.includes("requires-body=true") && initLine.includes("binary-body-mode=true"));
 const init = new vm.Script(fs.readFileSync("scripts/youtube-init.js","utf8"));
 const prefix="https://rr1---sn-test.googlevideo.com";
 function start(url,mode="on",log="debug") {
@@ -52,11 +53,12 @@ function start(url,mode="on",log="debug") {
   const arg=initLine.split("argument=")[1].replace("{{{播放回退}}}",mode).replace("{{{日志}}}",log);
   init.runInNewContext({$argument:arg,$request:{url},console:{log:x=>logs.push(x)},$done:x=>calls.push(x)});
   assert.equal(calls.length,1);
-  assert.equal(logs.length,log==="debug"?1:0);
+  assert.equal(logs.length,log==="debug" && initPattern.test(url)?1:0);
   assert(!logs.join("").includes("private"));
   return calls[0];
 }
-for(const path of ["/initplayback?ack=1","/initplayback?x=private&ack=1&n=3",":443/initplayback/?ack"]){
+for(const path of ["/initplayback?ack=1","/initplayback?x=private&ack=1&n=3",":443/initplayback/?ack",
+  "/initplayback/v2?x=private&ack_token=1","/initplayback?x=1&acknowledge=1"]){
   const url=prefix+path;
   assert(initPattern.test(url));
   const patch=start(url);
@@ -65,9 +67,13 @@ for(const path of ["/initplayback?ack=1","/initplayback?x=private&ack=1&n=3",":4
   assert.equal(patch.url,undefined);
   assert.equal(Object.keys(start(url,"off","off")).length,0);
 }
-for(const path of ["/videoplayback?ack=1","/initplayback?foo=ack","/initplayback?tracking=1","/initplayback?acknowledge=1",
-  "/initplayback?oad=1","/dclk_video_ads?ack=1",".evil/initplayback?ack=1"]){
+for(const path of ["/videoplayback?ack=1","/dclk_video_ads?ack=1",".evil/initplayback?ack=1","/initplaybackExtra?ack=1"]){
   assert(!initPattern.test(prefix+path));
+  assert.equal(Object.keys(start(prefix+path)).length,0);
+}
+for(const path of ["/initplayback?foo=ack","/initplayback?tracking=1","/initplayback?oad=1",
+  "/initplayback?url=https://example.com/?ack=1","/initplayback?x=1#x&ack=1"]){
+  assert(initPattern.test(prefix+path));
   assert.equal(Object.keys(start(prefix+path)).length,0);
 }
 const tracking=[...f(1,[8,1]),...f(18,[8,2])];
@@ -93,3 +99,27 @@ script.runInNewContext({TextDecoder,TextEncoder,$request:{url:"https://youtubei.
   $response:{body:bytes},$done:x=>calls.push(x)});
 assert.deepEqual(JSON.parse(Buffer.from(calls[0].body).toString()),{videoDetails:{title:"保留"}});
 console.log("Playback bootstrap, bypass, pin, metadata, binary and debug checks passed");
+const records=new Map();
+const $persistentStore={read:k=>records.get(k),write:(v,k)=>records.set(k,v)};
+const panel=new vm.Script(fs.readFileSync("scripts/youtube-panel.js","utf8"));
+function invoke(code,opts) {
+  const results=[];
+  code.runInNewContext({$persistentStore,$argument:"debug",console:{log(){}},...opts,$done:x=>results.push(x)});
+  assert.equal(results.length,1);
+  return results[0];
+}
+assert.match(invoke(panel,{}).content,/未记录/);
+invoke(init,{$argument:"on|debug",$request:{url:prefix+"/initplayback?x=private&ack=1"}});
+for(const ep of ["player","get_watch","browse"]) {
+  invoke(script,{$request:{url:"https://youtubei.googleapis.com/youtubei/v1/"+ep+"?key=private"},
+    $response:{body:ep==="player"?Uint8Array.from(player):"private"}});
+}
+const info=invoke(panel,{}).content;
+for(const needle of ["请求回退","已过滤","非 JSON 文本"]) assert(info.includes(needle));
+assert.equal(records.size,3);
+assert(!JSON.stringify([...records]).includes("private"));
+records.set("faguomarry.yt21.init",JSON.stringify([Date.now()-310000,"旧状态"]));
+assert(!invoke(panel,{}).content.includes("旧状态"));
+invoke(panel,{$argument:"off"});
+assert([...records.values()].every(x=>x===""));
+console.log("Diagnostic panel, redaction, expiry and reset passed");

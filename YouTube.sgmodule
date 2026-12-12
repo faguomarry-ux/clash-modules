@@ -1,9 +1,9 @@
 #!name=YouTube 去广告增强
-#!desc=片头广告排查版 2.0。默认对带 ack 的播放初始化请求尝试本机回退，播放异常可在设置中关闭。需 HTTPS 解密。
+#!desc=片头广告排查版 2.1。匹配 Maasea 风格的 ack 初始化请求，尝试本机回退。启用 debug 后可刷新播放诊断面板。
 #!author=faguomarry-ux
 #!homepage=https://github.com/faguomarry-ux/clash-modules
 #!arguments=日志:off,播放回退:on
-#!arguments-desc=播放回退填 on 启用本机回退，填 off 恢复直接请求。若出现黑屏、缓冲或画中画异常请关闭。日志填 debug 显示处理阶段，排查完改回 off。
+#!arguments-desc=播放回退填 on 启用，黑屏或画中画异常时填 off。日志填 debug 后播放并刷新面板，只在本机记录最近的处理状态与时间。改回 off 后刷新清除。
 
 [Rule]
 AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,youtubei.googleapis.com)),REJECT
@@ -18,9 +18,14 @@ AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,s.youtube.com)),REJECT
 ^https://[\w-]+\.googlevideo\.com/(?!videoplayback(?:[/?]|$)|dclk_video_ads|initplayback)[^?]*\?(?:[^#]*&)?oad(?:[=&]|$) - reject
 
 [Script]
-YouTubeInit = type=http-request, pattern=^https?://[\w-]+\.googlevideo\.com(?::443)?/initplayback/?\?(?:[^#]*&)?ack(?:[=&]|$), timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/b4a7e371e4da59565f7e3454573edb7dd3c1c96c/scripts/youtube-init.js, argument={{{播放回退}}}|{{{日志}}}
-YouTubeApp = type=http-response, pattern=^https://youtubei\.googleapis\.com(?::443)?/youtubei/v1/(?:player|get_watch|browse|next|search|reel/reel_watch_sequence)/?(?:[?#]|$), requires-body=true, binary-body-mode=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/b4a7e371e4da59565f7e3454573edb7dd3c1c96c/scripts/youtube.js, argument={{{日志}}}
-YouTubeWeb = type=http-response, pattern=^https://(?:www|m)\.youtube\.com/youtubei/v1/(?:player|get_watch|browse|next|search|reel/reel_watch_sequence)/?(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/b4a7e371e4da59565f7e3454573edb7dd3c1c96c/scripts/youtube.js, argument={{{日志}}}
+YouTubeInit = type=http-request, pattern=^https?://[\w-]+\.googlevideo\.com(?::443)?/initplayback(?:[/?#]|$), requires-body=true, binary-body-mode=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/fa242e00b47be1ed8e44a263380bba5d6b4f2f6d/scripts/youtube-init.js, argument={{{播放回退}}}|{{{日志}}}
+YouTubeApp = type=http-response, pattern=^https://youtubei\.googleapis\.com(?::443)?/youtubei/v1/(?:player|get_watch|browse|next|search|reel/reel_watch_sequence)/?(?:[?#]|$), requires-body=true, binary-body-mode=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/fa242e00b47be1ed8e44a263380bba5d6b4f2f6d/scripts/youtube.js, argument={{{日志}}}
+YouTubeWeb = type=http-response, pattern=^https://(?:www|m)\.youtube\.com/youtubei/v1/(?:player|get_watch|browse|next|search|reel/reel_watch_sequence)/?(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/fa242e00b47be1ed8e44a263380bba5d6b4f2f6d/scripts/youtube.js, argument={{{日志}}}
+
+YouTubePanel = type=generic, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/fa242e00b47be1ed8e44a263380bba5d6b4f2f6d/scripts/youtube-panel.js, argument={{{日志}}}
+
+[Panel]
+YouTubePanel = title=YouTube 播放诊断, content=刷新查看, script-name=YouTubePanel, update-interval=60
 
 [MITM]
-hostname = %APPEND% youtubei.googleapis.com,www.youtube.com,m.youtube.com,s.youtube.com,-redirector*.googlevideo.com,*.googlevideo.com
+hostname = %APPEND% youtubei.googleapis.com,www.youtube.com,m.youtube.com,s.youtube.com,*.googlevideo.com
