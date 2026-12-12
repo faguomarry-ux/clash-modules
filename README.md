@@ -48,7 +48,7 @@ https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/YouTube.sgmod
 1. 打开 Clash，点首页左上角的**当前配置名**，进入**配置中心**。在配置列表下方点**模块**。
 2. 先停用其他会改写 YouTube 的模块，避免多个脚本处理同一个响应。
 3. 点右上角 **⊕ → 链接**，粘贴地址，点**添加**。从链接添加后，长按模块即可更新。
-4. 点模块右侧的 **ⓘ**，确认开关已打开。YouTube 2.1 包含 `YouTubeInit`、`YouTubeApp`、`YouTubeWeb` 和诊断面板 `YouTubePanel`。已有订阅请长按模块选择“更新”，无需重装证书。
+4. 点模块右侧的 **ⓘ**，确认开关已打开。YouTube 2.2 包含 `YouTubeInit`、`YouTubePlayback`、`YouTubeApp`、`YouTubeWeb` 和诊断面板 `YouTubePanel`。已有订阅请长按模块选择“更新”，无需重装证书。
 5. 如果证书已显示“已就绪”且 HTTPS 解密已打开，直接[验证效果](#check)。首次使用请先[设置 HTTPS 解密](#https)。仅域名拦截的模块无需证书。
 
 > 模块对所有配置生效。切换节点或配置后，原来的模块仍会运行。只想暂停过滤时，关闭这个模块即可。
@@ -59,11 +59,11 @@ https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/YouTube.sgmod
 - 限制指定 YouTube 和 Google Video 域名的 UDP 443，促使客户端回退到 TCP。可能影响首帧速度。
 - 对部分广告上报及带 oad 参数的辅助请求返回拒绝。保留 videoplayback 和 dclk_video_ads 的原始链接，不改签名参数。
 - [播放初始化脚本](scripts/youtube-init.js)检查 Google Video 的 initplayback 请求。遇到参数名以 ack 开头的请求时默认返回本地空响应，尝试让客户端改走可过滤的 player 或 get_watch 请求。该回退由 YouTube 客户端决定。脚本不保存密钥、不转发播放请求。把“播放回退”改成 `off` 可单独停用。
-- 2.1 的解密范围包含 `*.googlevideo.com`，与 2.0 相比，移除了 redirector 子域名例外。初始化请求脚本开启了正文处理。客户端是否支持二进制模式仍需实测。
+- 2.2 将 App 的 `get_watch` 和 `player` 请求单独交给 `YouTubePlayback`，通过 `max-size=8388608` 申请 8 MiB 的正文上限。其他请求不扩大缓冲范围。恢复排除 `redirector*.googlevideo.com`，其余 Google Video 子域名仍在解密范围内。
 - 尝试删除 player 与 get_watch 中的广告位，按已知标识过滤部分首页、搜索和相关推荐卡片，按 isAd 标记过滤 Shorts 广告。网页版只处理匹配的 API 响应，不修改初始 HTML。
 - 解密范围见模块末尾的 MITM 段。脚本在本机运行，不主动联网，不保存观看记录，不将播放请求转发给第三方。保留上传和 Shorts 入口。
 
-[响应脚本](scripts/youtube.js) 支持 `Uint8Array`、`ArrayBuffer` 和 JSON 文本。超过 4 MiB 的二进制或超过 4,194,304 个 UTF-16 代码单元的文本会直接放行。Clash 文档未明确保证 `binary-body-mode` 支持。服务端拼接广告、缓存、接口变化和地区差异都可能导致漏拦。
+[响应脚本](scripts/youtube.js) 支持 `Uint8Array`、`ArrayBuffer` 和 JSON 文本。脚本对 player 和 get_watch 的二进制上限为 8 MiB，其他接口为 4 MiB，文本按相同数值的 UTF-16 代码单元计。Clash 可能在脚本执行前施加更低的限制，文档未明确保证 `max-size` 和 `binary-body-mode` 的兼容性。服务端拼接广告、缓存、接口变化和地区差异都可能导致漏拦。
 
 在仓库根目录运行 `node test.cjs` 可检查合成响应、异常放行与网址匹配。尚未经过 iPhone 真机验证。
 
@@ -215,7 +215,9 @@ https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/examples/stat
 
 以下针对正片前带倒计时或跳过按钮的广告。创作者直接录进视频的口播不在此范围内。
 
-1. 长按原订阅更新，确认详情出现 **YouTube 2.1 · 播放诊断** 面板。“播放回退”填 `on`，开启 HTTPS 解密。检查“已跳过”中有无脚本或参数被忽略。
+**先查正文上限。** 如果 Clash 全局日志出现 `body skipped`、`get_watch` 和 `1048576-byte limit`，说明解压后的响应在进入脚本前被跳过。即使初始化已经返回 200，广告字段也可能原样送入播放器。更新后，查看是否出现 `YouTubePlayback` 的执行记录。若仍报告 1048576，请检查模块是否更新、参数是否在“已跳过”中。仅修改脚本内的上限无法解决客户端硬限制。
+
+1. 长按原订阅更新，确认详情出现 **YouTube 2.2 · 播放诊断** 面板。“播放回退”填 `on`，开启 HTTPS 解密。检查“已跳过”中有无脚本或参数被忽略。
 2. 将“日志”设为 `debug`。重连后彻底退出并重新打开 YouTube，选择一条未缓存的普通视频。出现片头广告时，回到 Clash 模块详情，点面板的刷新按钮。面板无需打开全局日志记录。
 3. 面板显示近 5 分钟内每类请求最近一次的状态，可能来自不同视频或预加载。仅在 debug 模式下把状态和时间写入本机，刷新时清除过期项。测试后把日志改回 `off` 并刷新清空。若出现黑屏、缓冲或画中画异常，先将“播放回退”改为 `off`，重开应用对比。
 
@@ -227,7 +229,7 @@ https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/examples/stat
 | `player` 或 `get_watch` 出现“已过滤” | 修改了该响应。数字是删掉的字段或条目数，不代表广告条数 |
 | `已放行 非 JSON 文本` 或 `未知类型` | 检查客户端是否提供可处理的二进制正文，并查看“已跳过”中的具体原因 |
 | `已放行 无匹配` | 这次响应没有命中已知字段，可能是正常无广告响应 |
-| 只有初始化日志 | 回退可能未发生，或响应脚本未命中。检查主机列表和脚本下载状态 |
+| 只有初始化日志 | 先在全局日志搜索 body skipped，再检查回退、脚本下载和匹配情况 |
 
 反馈时仅需 Clash、YouTube 版本和上述面板截图，请勿提供完整播放地址、请求正文或账号信息。
 

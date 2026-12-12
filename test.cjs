@@ -41,7 +41,7 @@ console.log(count+" response cases and URL checks passed");
 // Check pinned script URLs and the exact request selector used by Clash.
 const getGit = require("node:child_process").execFileSync;
 const pins = [...moduleText.matchAll(/script-path=https:\/\/raw\.githubusercontent\.com\/faguomarry-ux\/clash-modules\/([a-f0-9]{40})\/(scripts\/[\w-]+\.js)/g)];
-assert.equal(pins.length,4);
+assert.equal(pins.length,5);
 for (const [,rev,file] of pins) assert.equal(getGit("git",["show",rev+":"+file],{encoding:"utf8"}),fs.readFileSync(file,"utf8").replaceAll("\r",""));
 const initLine = moduleText.split(/\r?\n/).find(l=>l.startsWith("YouTubeInit = type=http-request"));
 const initPattern = new RegExp(initLine.match(/pattern=([^,]+)/)[1]);
@@ -110,6 +110,7 @@ function invoke(code,opts) {
 }
 assert.match(invoke(panel,{}).content,/未记录/);
 invoke(init,{$argument:"on|debug",$request:{url:prefix+"/initplayback?x=private&ack=1"}});
+assert.match(invoke(panel,{}).content,/body skipped/);
 for(const ep of ["player","get_watch","browse"]) {
   invoke(script,{$request:{url:"https://youtubei.googleapis.com/youtubei/v1/"+ep+"?key=private"},
     $response:{body:ep==="player"?Uint8Array.from(player):"private"}});
@@ -123,3 +124,31 @@ assert(!invoke(panel,{}).content.includes("旧状态"));
 invoke(panel,{$argument:"off"});
 assert([...records.values()].every(x=>x===""));
 console.log("Diagnostic panel, redaction, expiry and reset passed");
+
+// A decoded get_watch body can exceed the host's default limit even when
+// the compressed transfer is small. Test the module selector AND the JS guard.
+const zlib=require("node:zlib");
+const handlers=moduleText.split(/\r?\n/).filter(l=>l.includes("type=http-response"));
+const mib=1024*1024;
+const field=(n,b)=>Buffer.concat([Buffer.from([...v(n*8+2),...v(b.length)]),b]);
+for(const ep of ["player","get_watch"]) {
+  const url="https://youtubei.googleapis.com/youtubei/v1/"+ep+"?test=1";
+  const selected=handlers.filter(line=>new RegExp(line.match(/pattern=([^,]+)/)[1]).test(url));
+  assert.equal(selected.length,1);
+  assert.match(selected[0],/^YouTubePlayback = /);
+  const cap=Number(selected[0].match(/max-size=(\d+)/)[1]);
+  assert.equal(cap,8*mib);
+  const wrap=b=>ep==="player"?b:field(1,field(2,b));
+  for(const size of [mib+100,4*mib+100,8*mib+100]) {
+    const metadata=field(23,Buffer.alloc(size,97));
+    const original=wrap(Buffer.concat([metadata,Buffer.from(withAds)]));
+    const wire=zlib.gzipSync(original);
+    const decoded=zlib.gunzipSync(wire);
+    assert(wire.length<mib && decoded.length>mib);
+    const got=run(ep,decoded);
+    if(decoded.length>cap) assert.equal(got,undefined);
+    else assert(Buffer.from(got).equals(wrap(Buffer.concat([metadata,Buffer.from(withoutAds)]))));
+  }
+}
+assert.equal(handlers.filter(l=>l.includes("max-size=")).length,1);
+console.log("Compressed player/get_watch fixtures above 1 and 4 MiB filtered, above 8 MiB passed through");
