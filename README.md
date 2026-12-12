@@ -1,24 +1,77 @@
-# Clash iPhone 模块与 HTTPS 解密指南
+# Clash iPhone 模块指南
 
-## 独立去广告 · 每个应用一条订阅
+适用于 **Clash iOS 1.0.13 及以上版本**。每个应用都可以单独订阅。已有 YouTube 模块的用户可继续使用原地址。
 
-**[打开全部 48 个独立订阅](adblock/apps/README.md)**。每个应用可以单独安装、更新和停用。只用 YouTube 就只添加下面这一条，已经安装的用户无需更换地址。
+**[48 个独立订阅](adblock/apps/README.md)** · [YouTube 安装](#install) · [通用去广告](#bundles) · [VPN 兼容](#vpn)
+
+<a id="contents"></a>
+
+## 目录
+
+| 主题 | 章节 |
+| --- | --- |
+| 选择模块 | [01 独立订阅](#apps) · [02 通用合并版与分包](#bundles) · [03 VPN 提示优化](#vpn) |
+| 安装与排查 | [04 HTTPS 解密与证书](#https) · [05 验证与排错](#check) |
+| 开发教程 | [06 自己写模块](#write) · [07 发布到 GitHub](#publish) |
+| 仓库说明 | [08 文件结构与测试](#repo) · [09 参考与致谢](#credits) |
+
+<a id="apps"></a>
+
+## 01 · 独立订阅与安装
+
+### 按应用查找
+
+| 分类 | 应用示例 |
+| --- | --- |
+| [视频](adblock/apps/README.md#video) | YouTube、红果短剧 |
+| [影音与社区](adblock/apps/README.md#social) | 微博、小红书、网易云音乐、起点读书 |
+| [购物与生活](adblock/apps/README.md#shopping) | 淘宝、京东、美团、顺丰速运 |
+| [地图与出行](adblock/apps/README.md#travel) | 高德地图、百度地图、携程、飞猪 |
+| [仅域名拦截](adblock/apps/README.md#domains) | 铁路 12306、优酷、酷狗音乐、TikTok |
+
+在[完整清单](adblock/apps/README.md)中长按“复制链接”获取订阅地址。每个独立模块都能单独使用，无需安装其他分包。
+
+若从合并版切换到独立版，先停用规则重叠的合并版、基础版、分类包和红果补充包。域名规则也可能影响访问相同主机的其他应用。VPN 兼容模块仍可独立使用。
+
+<a id="install"></a>
+
+### 在 iPhone 上安装，以 YouTube 为例
+
+App 和网页版共用一个订阅，Clash 会自动加载对应脚本。其他应用也可以按相同步骤添加，只需换用各自的订阅地址。
+
+复制下面的 **Raw 文件地址**，不要复制 GitHub 仓库首页地址。
 
 ```text
 https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/YouTube.sgmodule
 ```
 
-在 Clash → 配置中心 → 模块 → ⊕ → 链接 中粘贴地址。YouTube 的 App 和网页过滤共用一个模块，脚本由 Clash 自动加载。其他应用从下表长按名称复制订阅链接。
+1. 打开 Clash，点首页左上角的**当前配置名**，进入**配置中心**。在配置列表下方点**模块**。
+2. 先停用其他会改写 YouTube 的模块，避免多个脚本处理同一个响应。
+3. 点右上角 **⊕ → 链接**，粘贴地址，点**添加**。从链接添加后，长按模块即可更新。
+4. 点模块右侧的 **ⓘ**，确认开关已打开。在“网站”中查看解密范围，在“脚本”中查找 `YouTubeApp` 和 `YouTubeWeb`。
+5. 如果证书已显示“已就绪”且 HTTPS 解密已打开，直接[验证效果](#check)。首次使用请先[设置 HTTPS 解密](#https)。仅域名拦截的模块无需证书。
 
-| 应用 | 应用 | 应用 |
-| --- | --- | --- |
-| [微博](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/Weibo.sgmodule) | [小红书](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/Xiaohongshu.sgmodule) | [网易云音乐](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/NetEaseMusic.sgmodule) |
-| [高德地图](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/AMap.sgmodule) | [淘宝](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/Taobao.sgmodule) | [京东](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/JD.sgmodule) |
-| [百度贴吧](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/Tieba.sgmodule) | [起点读书](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/Qidian.sgmodule) | [红果短剧（实验）](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/Hongguo.sgmodule) |
+> 模块对所有配置生效。切换节点或配置后，原来的模块仍会运行。只想暂停过滤时，关闭这个模块即可。
 
-若从合并版切换到独立版，先停用规则重叠的合并版、基础版、分类包和红果补充包。域名规则也可能影响访问相同主机的其他应用。VPN 兼容模块仍可独立使用。
+<details>
+<summary>YouTube 过滤范围、性能影响与兼容性</summary>
 
-## 可选方案 · 通用去广告
+- 限制指定 YouTube 和 Google Video 域名的 UDP 443，促使客户端回退到 TCP。可能影响首帧速度。
+- 对部分广告上报及带 oad 参数的辅助请求返回拒绝。保留 videoplayback、initplayback 和 dclk_video_ads 的原始链接，不改签名参数。
+- 尝试删除 player 与 get_watch 中的广告位，按已知标识过滤部分首页、搜索和相关推荐卡片，按 isAd 标记过滤 Shorts 广告。网页版只处理匹配的 API 响应，不修改初始 HTML。
+- 解密范围见模块末尾的 MITM 段。脚本在本机运行，不主动联网，不保存观看记录，不将播放请求转发给第三方。保留上传和 Shorts 入口。
+
+[响应脚本](scripts/youtube.js) 支持 `Uint8Array`、`ArrayBuffer` 和 JSON 文本。超过 4 MiB 的二进制或超过 4,194,304 个 UTF-16 代码单元的文本会直接放行。Clash 文档未明确保证 `binary-body-mode` 支持。服务端拼接广告、缓存、接口变化和地区差异都可能导致漏拦。
+
+在仓库根目录运行 `node test.cjs` 可检查合成响应、异常放行与网址匹配。尚未经过 iPhone 真机验证。
+
+</details>
+
+[↑ 返回目录](#contents)
+
+<a id="bundles"></a>
+
+## 02 · 通用合并版与分包
 
 **已经开启 HTTPS 解密**，希望一次安装，可直接复制通用合并版地址。
 
@@ -41,16 +94,13 @@ https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/Lite.
 | 红果短剧 | 在合并版或“基础版 + 广告 SDK”上另加[红果补充包](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/Hongguo.sgmodule)，实验功能 |
 | YouTube | 继续使用原来的 [YouTube 模块](YouTube.sgmodule)，不包含在合并版内 |
 
-[查看应用清单、解密范围、误拦排查与来源](adblock/README.md) · [配置 HTTPS 解密](#https) · [编写自己的模块](#write)
+[查看应用清单、解密范围、误拦排查与来源](adblock/README.md)
 
-## 其他模块和教程
-
-这里提供 [VPN 提示优化](#vpn)、[YouTube 去广告增强](YouTube.sgmodule) 和可动手修改的[教学模块](examples/status.sgmodule)。适用于 **Clash iOS 1.0.13 及以上版本**。以下菜单路径以 iPhone 为例。
-
-[安装 YouTube 模块](#install) · [设置 HTTPS 解密](#https) · [验证与排错](#check) · [自己写模块](#write) · [发布到 GitHub](#publish)
+[↑ 返回目录](#contents)
 
 <a id="vpn"></a>
-## VPN 提示优化 · iPhone 应用兼容
+
+## 03 · VPN 提示优化
 
 **先单独试用基础版。** 这组模块用于排查系统代理设置、Fake IP 或网络出口导致的兼容性提示。无需安装证书，也不会改变 iOS 的 VPN 状态。如果应用明确要求关闭 VPN，请按应用要求操作。此时只换节点或改 DNS 通常解决不了问题。
 
@@ -107,31 +157,17 @@ dns:
 
 参考 [mieqq 的跳过代理与真实 IP 列表](https://raw.githubusercontent.com/mieqq/mieqq/master/skip-proxy-lists.sgmodule) 和 [LOWERTOP 的参数化模块](https://raw.githubusercontent.com/LOWERTOP/Shadowrocket-First/main/VPNdetected.sgmodule)。本仓库用 `node test-vpn.cjs` 检查配置范围和参数示例，尚未验证 iPhone 上的实际提示变化。
 
-<a id="install"></a>
-## 1. 安装 YouTube 去广告增强
-
-复制下面的 **Raw 文件地址**，不要复制 GitHub 仓库首页地址。
-
-```text
-https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/YouTube.sgmodule
-```
-
-1. 打开 Clash，点首页左上角的**当前配置名**，进入**配置中心**。在配置列表下方点**模块**。
-2. 先停用其他会改写 YouTube 的模块，避免多个脚本处理同一个响应。
-3. 点右上角 **⊕ → 链接**，粘贴地址，点**添加**。从链接添加后，长按模块即可更新。
-4. 点模块右侧的 **ⓘ**，确认开关已打开。在“网站”中查看解密范围，在“脚本”中查找 `YouTubeApp` 和 `YouTubeWeb`。
-5. 如果证书已显示“已就绪”且 HTTPS 解密已打开，直接[验证效果](#check)。首次使用请继续下一节。
-
-> 模块对所有配置生效。切换节点或配置后，原来的模块仍会运行。只想暂停过滤时，关闭这个模块即可。
+[↑ 返回目录](#contents)
 
 <a id="https"></a>
-## 2. 在 iPhone 上设置 HTTPS 解密
+
+## 04 · HTTPS 解密与证书
 
 普通域名规则只需知道连接的目标。要读取 HTTPS 请求的路径或修改加密响应的正文，Clash 还需要在本机隧道内解密对应网站的流量。证书由 Clash 在本机生成，本仓库不提供证书或私钥。
 
 ### 第一步 · 下载并安装描述文件
 
-1. 确保上面的 YouTube 模块已开启。开启的模块中有需要解密的网站时，Clash 才会在证书未就绪时显示安装入口。
+1. 确保需要解密的模块（如 YouTube）已开启。开启的模块中有需要解密的网站时，Clash 才会在证书未就绪时显示安装入口。
 2. 在 **Clash → 配置中心 → 模块** 点**安装证书**，按系统提示允许下载描述文件。
 3. 打开 iPhone **设置 → 通用 → VPN 与设备管理**，找到刚下载的 **Clash 模块证书**。
 4. 核对名称和来源，按系统提示点**安装**。如系统要求，输入设备密码并确认安装。
@@ -155,12 +191,15 @@ https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/YouTube.sgmod
 
 **隐私与停用。** 只安装自己发起下载且来源可信的证书。模块脚本可以读取匹配的请求或响应，也可以主动联网。添加前请核对 `[MITM]` 和 `script-path`。不再使用解密时，关闭总开关，并在“证书信任设置”中关闭该证书的信任。如需彻底移除，可在“VPN 与设备管理”中选择对应描述文件并移除。关闭总开关会影响其他依赖解密的模块，普通分流规则仍可工作。
 
+[↑ 返回目录](#contents)
+
 <a id="check"></a>
-## 3. 验证与排错
+
+## 05 · 验证与排错
 
 ### 先用 Safari 检查 HTTPS 解密
 
-如果想确认脚本确实能读写 HTTPS 正文，可按第 1 节的“链接”方式临时导入本仓库的练习模块。
+如果想确认脚本确实能读写 HTTPS 正文，可按[安装步骤](#install)中的“链接”方式临时导入本仓库的练习模块。
 
 ```text
 https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/examples/status.sgmodule
@@ -186,8 +225,11 @@ https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/examples/stat
 
 反馈时请注明 iOS、Clash 和 YouTube 版本、复现步骤及相关日志。请遮盖账号、Cookie、令牌、订阅链接和带签名的完整播放地址。
 
+[↑ 返回目录](#contents)
+
 <a id="write"></a>
-## 4. 自己写一个模块
+
+## 06 · 自己写模块
 
 模块是 UTF-8 纯文本。先在 **模块 → ⊕ → 手动** 中粘贴一个完整示例，点“添加”。手动创建的模块可在详情里点“编辑”。每次只改一项，再观察效果。
 
@@ -205,7 +247,7 @@ DOMAIN,example.com,DIRECT
 
 ### 练习二 · 不写脚本也能改网页
 
-先停用第 3 节的教学模块，避免两条规则同时改同一行。手动添加下面的模块，刷新[测试页](https://clash.md/modules/examples/try)，观察中文部分是否变为“正文规则已生效”。
+先停用[验证与排错](#check)中的教学模块，避免两条规则同时改同一行。手动添加下面的模块，刷新[测试页](https://clash.md/modules/examples/try)，观察中文部分是否变为“正文规则已生效”。
 
 ```ini
 #!name=练习 · 替换网页文字
@@ -224,7 +266,7 @@ hostname = %APPEND% clash.md
 
 ### 练习三 · 给脚本添加可修改的设置
 
-下面是第 3 节的[完整模块](examples/status.sgmodule)。已通过链接安装过的读者可以直接对照源码，无需重复安装。
+下面是[验证与排错](#check)中的[完整模块](examples/status.sgmodule)。已通过链接安装过的读者可以直接对照源码，无需重复安装。
 
 ```ini
 #!name=练习 · 改写测试页
@@ -272,8 +314,11 @@ hostname = %APPEND% clash.md
 | `[Script]` | 执行 JavaScript | 需要解析 JSON、判断条件或操作多处字段 |
 | `[MITM]` | 声明解密主机 | 对 HTTPS 路径、头或正文进行处理 |
 
+[↑ 返回目录](#contents)
+
 <a id="publish"></a>
-## 5. 把自己的模块发布到 GitHub
+
+## 07 · 发布到 GitHub
 
 1. 在自己的仓库中用 **Add file → Create new file** 创建 `scripts/demo.js`，填入修改后的脚本并提交。只含规则的模块可以跳过脚本步骤。
 2. 打开脚本文件，点 **Raw**，复制能直接显示 JavaScript 源码的 HTTPS 地址。若要固定版本，把地址中的分支名换成该次提交的完整 SHA，并重新打开确认。
@@ -288,20 +333,40 @@ https://raw.githubusercontent.com/<用户名>/<仓库名>/main/Demo.sgmodule
 https://raw.githubusercontent.com/<用户名>/<仓库名>/<脚本提交SHA>/scripts/demo.js
 ```
 
-## 6. YouTube 模块的处理范围与限制
+[↑ 返回目录](#contents)
 
-- 限制指定 YouTube 和 Google Video 域名的 UDP 443，促使客户端回退到 TCP。可能影响首帧速度。
-- 对部分广告上报及带 oad 参数的辅助请求返回拒绝。保留 videoplayback、initplayback 和 dclk_video_ads 的原始链接，不改签名参数。
-- 尝试删除 player 与 get_watch 中的广告位，按已知标识过滤部分首页、搜索和相关推荐卡片，按 isAd 标记过滤 Shorts 广告。网页版只处理匹配的 API 响应，不修改初始 HTML。
-- 解密范围见模块末尾的 MITM 段。脚本在本机运行，不主动联网，不保存观看记录，不将播放请求转发给第三方。保留上传和 Shorts 入口。
+<a id="repo"></a>
 
-[响应脚本](scripts/youtube.js) 支持 `Uint8Array`、`ArrayBuffer` 和 JSON 文本。超过 4 MiB 的二进制或超过 4,194,304 个 UTF-16 代码单元的文本会直接放行。Clash 文档未明确保证 `binary-body-mode` 支持。服务端拼接广告、缓存、接口变化和地区差异都可能导致漏拦。
+## 08 · 文件结构与测试
 
-在仓库根目录运行 `node test.cjs` 可检查合成响应、异常放行与网址匹配。尚未经过 iPhone 真机验证。
+| 路径 | 内容 |
+| --- | --- |
+| [YouTube.sgmodule](YouTube.sgmodule) · [scripts/](scripts/) | YouTube 独立模块及其响应脚本 |
+| [adblock/apps/](adblock/apps/) | 其他 47 个独立模块与完整订阅目录 |
+| [adblock/](adblock/) | 通用合并版、分类包、构建工具与上游许可证 |
+| [VPN-Compat](VPN-Compat.sgmodule) · [VPN-RealIP](VPN-RealIP.sgmodule) · [VPN-Carrier](VPN-Carrier.sgmodule) | 代理例外、真实 IP 和运营商直连 |
+| [examples/](examples/) | HTTPS 解密练习模块和示例脚本 |
 
-## 参考与致谢
+在完整克隆的仓库根目录用 Node.js 运行以下检查。它们分别检查 YouTube 响应、VPN 配置和去广告订阅。实际效果仍需在 iPhone 上验证。
+
+~~~sh
+node test.cjs
+node test-vpn.cjs
+node adblock/test.cjs
+~~~
+
+维护独立订阅目录时请修改 [应用配置](adblock/apps.cjs) 或[生成器](adblock/build.cjs)，然后按[构建说明](adblock/README.md#build)重新生成。
+
+[↑ 返回目录](#contents)
+
+<a id="credits"></a>
+
+## 09 · 参考与致谢
 
 - [Clash 官方指南 · 模块与 HTTPS 解密](https://clash.md/zh/guide/modules) 与[官方测试页](https://clash.md/modules/examples/try)。
 - [akiralereal / shadowrocket-toolkit](https://raw.githubusercontent.com/akiralereal/shadowrocket-toolkit/main/dist/youtube.module) 的 QUIC 限制、广告上报范围和[响应脚本中的字段定义](https://github.com/akiralereal/shadowrocket-toolkit/blob/0936bba72921a671409a162895147aba320c5c02/scripts/youtube-response.js)。
 - [iab0x00 / ProxyRules](https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rewrite/YouTubeNoAd.sgmodule) 及其引用的 [Maasea / sgmodule](https://github.com/Maasea/sgmodule/tree/65075cdb388fc5e3094afd7e7314c67b243f3525/Script/Youtube) 的接口选择与 Protobuf 处理思路。这里独立实现了字段过滤，未引入上游请求脚本、密钥缓存或外部 Worker。
 - [Clash 路由规则](https://clash.md/zh/guide/config/rules)
+- [通用去广告规则、脚本来源和许可证](adblock/README.md#build)
+
+[↑ 返回目录](#contents)

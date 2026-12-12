@@ -120,11 +120,21 @@ const root = "https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main
 const index = [
   "# 独立去广告模块 · 每个应用一条订阅",
   "",
+  "[← 仓库首页](../../README.md) · [安装步骤](../../README.md#install) · [HTTPS 解密](../../README.md#https)",
+  "",
+  '<a id="contents"></a>',
+  "",
+  "## 订阅目录",
+  "",
+  "[视频](#video) · [影音与社区](#social) · [购物与生活](#shopping) · [地图与出行](#travel) · [仅域名拦截](#domains)",
+  "",
   "长按表中的 **复制链接** 取得 Raw 地址，粘贴到 Clash → 配置中心 → 模块 → ⊕ → 链接。每行都能单独安装、更新或停用，无需另装基础版、分类包或脚本。点应用名可读源码。",
   "",
   "**从合并版切换** 时先停用覆盖相同规则的合并版、分类包和基础版，再按需要添加。已有 YouTube 订阅保持开启即可。若使用原来的红果补充包，请先停用它。",
   "",
   "单独订阅按目标主机和网址匹配，无法限定发起请求的 App。仅域名版只能拦截列出的主机，不能过滤同一视频流中插入的广告。解密列为主机列表项数，通配符可能覆盖多个子域名。详见[证书步骤](../../README.md#https)和[来源与授权](../README.md)。尚未完成 iPhone 真机验证。",
+  "",
+  '<a id="video"></a>',
   "",
   "## 视频",
   "",
@@ -149,8 +159,11 @@ fullRed["Map Local"]=[...red["Map Local"]];
 include(fullRed,[14]);
 standalone("Hongguo","红果短剧（实验）",fullRed,"含共享广告 SDK 规则，可能影响其他应用的激励广告或续播。");
 index.push("","红果独立版含共享广告 SDK 规则，可能影响其他应用。黑屏或无法续播时先停用。");
+const anchors={"影音与社区":"social","购物与生活":"shopping","地图与出行":"travel","仅含精确域名的独立模块":"domains"};
+const back="[↑ 返回订阅目录](#contents)";
 for (const [section,entries] of Object.entries(require("./apps.cjs"))) {
-  index.push("","## "+section,"","| 应用源码 | 独立订阅 | HTTPS 解密 |","| --- | --- | --- |");
+  assert(anchors[section],section);
+  index.push("",back,"",'<a id="'+anchors[section]+'"></a>',"","## "+section,"","| 应用源码 | 独立订阅 | HTTPS 解密 |","| --- | --- | --- |");
   for (const [slug,title,ids,endings=[],script] of entries) {
     const g=group();
     include(g,ids);
@@ -163,5 +176,6 @@ for (const [section,entries] of Object.entries(require("./apps.cjs"))) {
     standalone(slug,title,g);
   }
 }
+index.push("",back);
 save("apps/README.md",index.join("\n")+"\n");
 console.log(names.size+" standalone modules plus existing YouTube");
