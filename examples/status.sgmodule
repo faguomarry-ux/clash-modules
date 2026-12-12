@@ -1,0 +1,10 @@
+#!name=练习 · 改写测试页
+#!desc=只修改 Clash 官方测试页的状态文字。练习结束后请删除。
+#!arguments=语言:zh
+#!arguments-desc=填 zh 显示中文，填 en 显示英文。
+
+[Script]
+测试页 = type=http-response, pattern=^https://clash\.md/modules/examples/try(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/62b201aad745938172e9e69704666e97f3745a1c/examples/status.js, argument={{{语言}}}
+
+[MITM]
+hostname = %APPEND% clash.md
