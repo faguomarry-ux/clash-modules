@@ -1,5 +1,32 @@
 # Clash iPhone 模块与 HTTPS 解密指南
 
+## 通用去广告 · Clash iPhone
+
+**已经开启 HTTPS 解密**，希望一次安装，可直接复制通用合并版地址。
+
+```text
+https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/AdBlock.sgmodule
+```
+
+**只要域名拦截**，或先观察对常用 App 的影响，选基础版。它无需证书或脚本。
+
+```text
+https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/Lite.sgmodule
+```
+
+在 **Clash → 配置中心 → 模块 → ⊕ → 链接** 中粘贴地址。合并版与基础版二选一。合并版含 260 条精确域名、53 条网址规则和 3 个 JSON 脚本入口，涉及 52 项解密主机设置（含通配符）。不会自动安装到手机。
+
+| 安装方式 | 组合 |
+| --- | --- |
+| 一次安装 | [通用合并版](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/AdBlock.sgmodule) |
+| 按需组合 | [基础版](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/Lite.sgmodule) 加任意 [广告 SDK](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/SDK.sgmodule)、[影音与社区](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/Social.sgmodule)、[购物与生活](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/Shopping.sgmodule)、[地图与出行](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/Travel.sgmodule) |
+| 红果短剧 | 在合并版或“基础版 + 广告 SDK”上另加[红果补充包](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/Hongguo.sgmodule)，实验功能 |
+| YouTube | 继续使用原来的 [YouTube 模块](YouTube.sgmodule)，不包含在合并版内 |
+
+[查看应用清单、解密范围、误拦排查与来源](adblock/README.md) · [配置 HTTPS 解密](#https) · [编写自己的模块](#write)
+
+## 其他模块和教程
+
 这里提供 [VPN 提示优化](#vpn)、[YouTube 去广告增强](YouTube.sgmodule) 和可动手修改的[教学模块](examples/status.sgmodule)。适用于 **Clash iOS 1.0.13 及以上版本**。以下菜单路径以 iPhone 为例。
 
 [安装 YouTube 模块](#install) · [设置 HTTPS 解密](#https) · [验证与排错](#check) · [自己写模块](#write) · [发布到 GitHub](#publish)

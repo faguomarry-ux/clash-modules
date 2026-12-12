@@ -1,0 +1,26 @@
+#!name=去广告 · 地图与出行
+#!desc=高德、百度地图、携程、去哪儿。需解密，含高德 JSON 脚本。
+#!author=faguomarry-ux
+#!homepage=https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted 2026-12-12 from akiralereal/shadowrocket-toolkit f45de28fe932249503bf4d50a285884bc643ca94
+# Sources and notices: https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+
+[URL Rewrite]
+^https?://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/asa/ads_attribution(?:[/?#]|$) - reject
+^https?://optimus-ads\.amap\.com/uploadimg/[A-Za-z0-9_-]+\.gif(?:[?#]|$) - reject
+^https?://ma-adx\.ctrip\.com/_ma\.gif(?:\?|$) - reject
+
+[Map Local]
+^https?://amap-aos-info-nogw\.amap\.com/ws/aos/alimama(?:[/?#]|$) data-type=text data="" status-code=200
+^https?://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/aos/alimama/splash_screen(?:[/?#]|$) data-type=text data="" status-code=200
+^https?://newclient\.map\.baidu\.com/client/crossmarketing(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://m\.ctrip\.com/restapi/soa2/\d+/scjson/tripAds(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://homefront\.qunar\.com/front/splash/ad(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://client\.qunar\.com/pitcher-proxy\?qrt=p_splashAd(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+AMapAds = type=http-response, pattern=^https://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/(?:valueadded/alimama/splash_screen|promotion-web/resource)(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/688de824beaedb290d540d680aca745f373b1902/adblock/clean.js
+
+[MITM]
+hostname = %APPEND% *.amap.com,client.qunar.com,homefront.qunar.com,m.ctrip.com,ma-adx.ctrip.com,newclient.map.baidu.com

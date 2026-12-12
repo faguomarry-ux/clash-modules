@@ -1,0 +1,38 @@
+#!name=去广告 · 影音与社区
+#!desc=微博、贴吧、网易云音乐、小红书、起点等。需解密，含两个 JSON 脚本。
+#!author=faguomarry-ux
+#!homepage=https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted 2026-12-12 from akiralereal/shadowrocket-toolkit f45de28fe932249503bf4d50a285884bc643ca94
+# Sources and notices: https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+
+[URL Rewrite]
+^http://(?:118\.178\.168\.156|47\.111\.8\.123):8091/allOne\.php\?ad_name=[^&#]+(?:&|$) - reject
+
+[Map Local]
+^https?://api-new\.app\.acfun\.cn/rest/app/flash/screen/ data-type=text data="" status-code=200
+^https?://tiebac\.baidu\.com/c/f/ad/getFeedAd$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://mime\.baidu\.com/v\d+/activity/advertisement(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://appwk\.baidu\.com/xpage/interface/wknaad(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://pan\.baidu\.com/rest/2\.0/pcs/ad(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://manga\.bilibili\.com/twirp/comic\.v\d+\.Comic/Flash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://app-gw\.csdn\.net/silkroad-api/api/v\d+/assemble/list/pub/channel/app_open_screen_ad(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://api\.douban\.com/v2/app_ads/splash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://api\.douban\.com/.+/common_ads\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://interface(?:3)?\.music\.163\.com/e?api/ad/(?:loading/(?:get|current)|get)(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://r\.inews\.qq\.com/(?:getFullScreenPic|getBannerAds|getSplash)(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://api\.weibo\.cn/\d+/ad/preload(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://boot\.biz\.weibo\.com/v\d+/ad/(?:preload|realtime)(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://m?api\.weibo\.(?:cn|com)/\d+/ad/weibointl\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://[a-z]+\.xiaohongshu\.com/api/sns/v\d+/system_service/splash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://[a-z]+\.xiaohongshu\.com/api/sns/v\d+/(?:tag/)?ads(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://(?:adse\.wsa|adse|adbehavior|xdcs-collector)\.ximalaya\.com/ data-type=text data="" status-code=200
+^https?://[a-zA-Z0-9.-]+\.ximalaya\.com/api/v\d+/adRealTime(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://api\.zhihu\.com/commercial_api(?:/|\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+QidianAds = type=http-response, pattern=^https://magev6\.if\.qidian\.com/argus/api/(?:v4/client/getsplashscreen|v1/bookshelf/getHoverAdv)(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/688de824beaedb290d540d680aca745f373b1902/adblock/clean.js
+TiebaAds = type=http-response, pattern=^https://(?:tiebac|c\.tieba)\.baidu\.com/tiebaads/commonbatch(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/688de824beaedb290d540d680aca745f373b1902/adblock/clean.js
+
+[MITM]
+hostname = %APPEND% *.xiaohongshu.com,*.ximalaya.com,api-new.app.acfun.cn,api.douban.com,api.weibo.cn,api.weibo.com,api.zhihu.com,app-gw.csdn.net,appwk.baidu.com,boot.biz.weibo.com,c.tieba.baidu.com,interface.music.163.com,interface3.music.163.com,magev6.if.qidian.com,manga.bilibili.com,mapi.weibo.cn,mapi.weibo.com,mime.baidu.com,pan.baidu.com,r.inews.qq.com,tiebac.baidu.com

@@ -1,0 +1,334 @@
+#!name=去广告 · 通用合并版
+#!desc=已含基础、SDK、影音社区、购物生活、地图出行。需 HTTPS 解密，不含红果和 YouTube。
+#!author=faguomarry-ux
+#!homepage=https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted 2026-12-12 from akiralereal/shadowrocket-toolkit f45de28fe932249503bf4d50a285884bc643ca94
+# Sources and notices: https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+
+[Rule]
+DOMAIN,ad-cdn.qingting.fm,REJECT
+DOMAIN,ad-scope.com,REJECT
+DOMAIN,ad-scope.com.cn,REJECT
+DOMAIN,ad-sdk-config.youdao.com,REJECT
+DOMAIN,ad-splash.hktvmall.com,REJECT
+DOMAIN,ad.12306.cn,REJECT
+DOMAIN,ad.51wnl.com,REJECT
+DOMAIN,ad.api.3g.youku.com,REJECT
+DOMAIN,ad.bwton.com,REJECT
+DOMAIN,ad.cctv.com,REJECT
+DOMAIN,ad.cyapi.cn,REJECT
+DOMAIN,ad.doubleclick.net,REJECT
+DOMAIN,ad.gameley.com,REJECT
+DOMAIN,ad.hpplay.cn,REJECT
+DOMAIN,ad.iot.360.cn,REJECT
+DOMAIN,ad.jia.360.cn,REJECT
+DOMAIN,ad.life.360.cn,REJECT
+DOMAIN,ad.partner.gifshow.com,REJECT
+DOMAIN,ad.qingting.fm,REJECT
+DOMAIN,ad.qq.com,REJECT
+DOMAIN,ad.richmob.cn,REJECT
+DOMAIN,ad.shenshiads.com,REJECT
+DOMAIN,ad.shunchangzhixing.com,REJECT
+DOMAIN,ad.tencentmusic.com,REJECT
+DOMAIN,ad.toutiao.com,REJECT
+DOMAIN,ad.v3mh.com,REJECT
+DOMAIN,ad.weibo.com,REJECT
+DOMAIN,ad.winrar.com.cn,REJECT
+DOMAIN,ad.xunkids.com,REJECT
+DOMAIN,ad.zijieapi.com,REJECT
+DOMAIN,adapi.izuiyou.com,REJECT
+DOMAIN,adapi.yynetwk.com,REJECT
+DOMAIN,adcdn.hpplay.cn,REJECT
+DOMAIN,adcdn.tencentmusic.com,REJECT
+DOMAIN,adclick.g.doubleclick.net,REJECT
+DOMAIN,adclick.tencentmusic.com,REJECT
+DOMAIN,adcolony.com,REJECT
+DOMAIN,adexp.chinaliftoff.io,REJECT
+DOMAIN,adexp.liftoff.io,REJECT
+DOMAIN,adexpo.tencentmusic.com,REJECT
+DOMAIN,adimg.uve.weibo.com,REJECT
+DOMAIN,adks.hpplay.cn,REJECT
+DOMAIN,adlink-api.huan.tv,REJECT
+DOMAIN,ads-api-o.api.leiniao.com,REJECT
+DOMAIN,ads-api.tiktok.com,REJECT
+DOMAIN,ads-api.twitter.com,REJECT
+DOMAIN,ads-img-al.xhscdn.com,REJECT
+DOMAIN,ads-img-qc.xhscdn.com,REJECT
+DOMAIN,ads-jp.tiktok.com,REJECT
+DOMAIN,ads-marketing-vivofs.vivo.com.cn,REJECT
+DOMAIN,ads-sdk-api.ranfenghd.com,REJECT
+DOMAIN,ads-sg.tiktok.com,REJECT
+DOMAIN,ads-video-al.xhscdn.com,REJECT
+DOMAIN,ads-video-qc.xhscdn.com,REJECT
+DOMAIN,ads.auctions.yahoo.com,REJECT
+DOMAIN,ads.google.cn,REJECT
+DOMAIN,ads.huan.tv,REJECT
+DOMAIN,ads.icloseli.cn,REJECT
+DOMAIN,ads.inmobi.com,REJECT
+DOMAIN,ads.linkedin.com,REJECT
+DOMAIN,ads.pinterest.com,REJECT
+DOMAIN,ads.pubmatic.com,REJECT
+DOMAIN,ads.raidrive.com,REJECT
+DOMAIN,ads.servebom.com,REJECT
+DOMAIN,ads.service.kugou.com,REJECT
+DOMAIN,ads.tiktok.com,REJECT
+DOMAIN,ads.v3mh.com,REJECT
+DOMAIN,ads.zhinengxiyifang.cn,REJECT
+DOMAIN,adsense.google.cn,REJECT
+DOMAIN,adserver.unityads.unity3d.com,REJECT
+DOMAIN,adservice.google.com,REJECT
+DOMAIN,adservice.sigmob.cn,REJECT
+DOMAIN,adserviceretry.kugou.com,REJECT
+DOMAIN,adslvfile.qq.com,REJECT
+DOMAIN,adsmart.konka.com,REJECT
+DOMAIN,adsmind.gdtimg.com,REJECT
+DOMAIN,adsmind.ugdtimg.com,REJECT
+DOMAIN,adsp.xunlei.com,REJECT
+DOMAIN,adstore-1252524079.file.myqcloud.com,REJECT
+DOMAIN,adstore-index-1252524079.file.myqcloud.com,REJECT
+DOMAIN,adstrategy.biz.weibo.com,REJECT
+DOMAIN,adtech.yahooinc.com,REJECT
+DOMAIN,adui.tg.meitu.com,REJECT
+DOMAIN,adv-api.shenshiads.com,REJECT
+DOMAIN,advice-ads.s3.amazonaws.com,REJECT
+DOMAIN,adview.cn,REJECT
+DOMAIN,adx-ad.smart-tv.cn,REJECT
+DOMAIN,adx-api.jinmo.tech,REJECT
+DOMAIN,adx-bj-req.anythinktech.com,REJECT
+DOMAIN,adx-bj.anythinktech.com,REJECT
+DOMAIN,adx-open-service.youku.com,REJECT
+DOMAIN,adx-os.anythinktech.com,REJECT
+DOMAIN,adx-saas.advlion.com,REJECT
+DOMAIN,adx-strategy-api-cn.statisticslinks.com,REJECT
+DOMAIN,adx.ads.heytapmobi.com,REJECT
+DOMAIN,adx.ads.oppomobile.com,REJECT
+DOMAIN,adx.appsdk.com.cn,REJECT
+DOMAIN,adx.sogaha.cn,REJECT
+DOMAIN,adx.tuia.cn,REJECT
+DOMAIN,adxserver.ad.cmvideo.cn,REJECT
+DOMAIN,afs.googlesyndication.com,REJECT
+DOMAIN,ali-ad.a.yximgs.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao2.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao3.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao4.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao5.com,REJECT
+DOMAIN,api-ad-data.kajicam.com,REJECT
+DOMAIN,api-ad-product.huxiu.com,REJECT
+DOMAIN,api-ad.kajicam.com,REJECT
+DOMAIN,api-htp.beizi.biz,REJECT
+DOMAIN,api.ad.xiaomi.com,REJECT
+DOMAIN,api.anythinktech.com,REJECT
+DOMAIN,api.aqyad.com,REJECT
+DOMAIN,api.hzsanjiaomao.com,REJECT
+DOMAIN,api.ssp.xcultur.com,REJECT
+DOMAIN,b1-data.ads.heytapmobi.com,REJECT
+DOMAIN,bdapi-ads.realmemobile.com,REJECT
+DOMAIN,bdapi-in-ads.realmemobile.com,REJECT
+DOMAIN,bdapi.ads.oppomobile.com,REJECT
+DOMAIN,beizi.biz,REJECT
+DOMAIN,bootpreload.uve.weibo.com,REJECT
+DOMAIN,c2.gdt.qq.com,REJECT
+DOMAIN,canvas-cdn.gdt.qq.com,REJECT
+DOMAIN,cdn-ad.wtzw.com,REJECT
+DOMAIN,cdn-ads.oss-cn-shanghai.aliyuncs.com,REJECT
+DOMAIN,cdn-f.adsmoloco.com,REJECT
+DOMAIN,cdn.chinaliftoff-creatives.io,REJECT
+DOMAIN,cdn.iads.unitychina.cn,REJECT
+DOMAIN,cdn.liftoff-creatives.io,REJECT
+DOMAIN,ck.ads.oppomobile.com,REJECT
+DOMAIN,click.chinaliftoff.io,REJECT
+DOMAIN,click.liftoff.io,REJECT
+DOMAIN,click4.chinaliftoff.io,REJECT
+DOMAIN,cn-api.anythinktech.com,REJECT
+DOMAIN,config.inmobi.com,REJECT
+DOMAIN,config.unityads.unity3d.com,REJECT
+DOMAIN,cpc-service-square.aiclk.com,REJECT
+DOMAIN,csjplatform.com,REJECT
+DOMAIN,d.applovin.com,REJECT
+DOMAIN,d.applvn.com,REJECT
+DOMAIN,da.anythinktech.com,REJECT
+DOMAIN,data.ads.oppomobile.com,REJECT
+DOMAIN,dc.sigmob.cn,REJECT
+DOMAIN,doubleclick-cn.net,REJECT
+DOMAIN,e.ad.xiaomi.com,REJECT
+DOMAIN,edge.ads.twitch.tv,REJECT
+DOMAIN,et-eus.w.inmobi.com,REJECT
+DOMAIN,g-adnet.hiaiabc.com,REJECT
+DOMAIN,globalapi.ad.xiaomi.com,REJECT
+DOMAIN,googleads.g.doubleclick-cn.net,REJECT
+DOMAIN,googleads.g.doubleclick.net,REJECT
+DOMAIN,googleadservices-cn.com,REJECT
+DOMAIN,googleadservices.com,REJECT
+DOMAIN,gromore.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,hw-ot-ad.a.yximgs.com,REJECT
+DOMAIN,i.l-new.inmobicdn.net,REJECT
+DOMAIN,i.l.inmobicdn.net,REJECT
+DOMAIN,iad.apple.com,REJECT
+DOMAIN,iad.g.163.com,REJECT
+DOMAIN,iadmusicmat.music.126.net,REJECT
+DOMAIN,iadsdk.apple.com,REJECT
+DOMAIN,ii.gdt.qq.com,REJECT
+DOMAIN,image-ad.sm.cn,REJECT
+DOMAIN,impression-asia.chinaliftoff.io,REJECT
+DOMAIN,impression-asia.liftoff.io,REJECT
+DOMAIN,lf3-ad-union-sdk.pglstatp-toutiao.com,REJECT
+DOMAIN,lf6-ad-union-sdk.pglstatp-toutiao.com,REJECT
+DOMAIN,litchiads.com,REJECT
+DOMAIN,m-adnet.hiaiabc.com,REJECT
+DOMAIN,m.ad.zhangyue.com,REJECT
+DOMAIN,m.shenshiads.com,REJECT
+DOMAIN,medproad.com,REJECT
+DOMAIN,moatads.com,REJECT
+DOMAIN,mores.toponad.com,REJECT
+DOMAIN,ms.applovin.com,REJECT
+DOMAIN,ms.applvn.com,REJECT
+DOMAIN,ms4.applovin.com,REJECT
+DOMAIN,ms4.applvn.com,REJECT
+DOMAIN,o-sdk.mediation.unity3d.com,REJECT
+DOMAIN,open-set-api.shenshiads.com,REJECT
+DOMAIN,openadapi.fancydsp.com,REJECT
+DOMAIN,p1-be-pack-sign.pglstatp-toutiao.com,REJECT
+DOMAIN,p2-be-pack-sign.pglstatp-toutiao.com,REJECT
+DOMAIN,p3-be-pack-sign.pglstatp-toutiao.com,REJECT
+DOMAIN,p4-be-pack-sign.pglstatp-toutiao.com,REJECT
+DOMAIN,p5-be-pack-sign.pglstatp-toutiao.com,REJECT
+DOMAIN,p6-be-pack-sign.pglstatp-toutiao.com,REJECT
+DOMAIN,p66-ad.adkwai.com,REJECT
+DOMAIN,pagead2.googleadservices.com,REJECT
+DOMAIN,pagead2.googlesyndication.com,REJECT
+DOMAIN,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN,pgdt.gtimg.cn,REJECT
+DOMAIN,pgdt.ugdtimg.com,REJECT
+DOMAIN,pglstatp-toutiao.com,REJECT
+DOMAIN,pixon.ads-pixiv.net,REJECT
+DOMAIN,public.gdtimg.com,REJECT
+DOMAIN,q.i.gdt.qq.com,REJECT
+DOMAIN,qzs.gdtimg.com,REJECT
+DOMAIN,res1.applovin.com,REJECT
+DOMAIN,review.gdtimg.com,REJECT
+DOMAIN,rpt.gdt.qq.com,REJECT
+DOMAIN,rt.applovin.com,REJECT
+DOMAIN,rt.applvn.com,REJECT
+DOMAIN,s.amazon-adsystem.com,REJECT
+DOMAIN,s8t.teads.tv,REJECT
+DOMAIN,samsungads.com,REJECT
+DOMAIN,sdk.ad.smaato.net,REJECT
+DOMAIN,sdk.adx.adwangmai.com,REJECT
+DOMAIN,sdk.aqyad.com,REJECT
+DOMAIN,sdk.beizi.biz,REJECT
+DOMAIN,sdk.cferw.com,REJECT
+DOMAIN,sdk.hzsanjiaomao.com,REJECT
+DOMAIN,sdk.markmedia.com.cn,REJECT
+DOMAIN,sdk.mobads.adwangmai.com,REJECT
+DOMAIN,sdkaction.biz.weibo.com,REJECT
+DOMAIN,sdkapp.uve.weibo.com,REJECT
+DOMAIN,sdkconfig.ad.intl.xiaomi.com,REJECT
+DOMAIN,sdkconfig.ad.xiaomi.com,REJECT
+DOMAIN,sdkmonitor.biz.weibo.com,REJECT
+DOMAIN,securepubads.g.doubleclick.net,REJECT
+DOMAIN,sf16-static.i18n-pglstatp.com,REJECT
+DOMAIN,sf3-fe-tos.pglstatp-toutiao.com,REJECT
+DOMAIN,sigmob.com,REJECT
+DOMAIN,sms.ads.oppomobile.com,REJECT
+DOMAIN,static.ads-twitter.com,REJECT
+DOMAIN,stg-data.ads.heytapmobi.com,REJECT
+DOMAIN,supply.inmobicdn.net,REJECT
+DOMAIN,t-adx.52qumao.com,REJECT
+DOMAIN,t.applovin.com,REJECT
+DOMAIN,t.teads.tv,REJECT
+DOMAIN,t1.teads.tv,REJECT
+DOMAIN,target.ads.jihuoniao.com,REJECT
+DOMAIN,tk.anythinktech.com,REJECT
+DOMAIN,tpc.googlesyndication-cn.com,REJECT
+DOMAIN,tpc.googlesyndication.com,REJECT
+DOMAIN,tr-asia.adsmoloco.com,REJECT
+DOMAIN,tx-ad.a.yximgs.com,REJECT
+DOMAIN,uapi.ads.heytapmobi.com,REJECT
+DOMAIN,v.adx.hubcloud.com.cn,REJECT
+DOMAIN,v1-ad.video.yximgs.com,REJECT
+DOMAIN,v2-ad.video.yximgs.com,REJECT
+DOMAIN,v2.gdt.qq.com,REJECT
+DOMAIN,v2mi.gdt.qq.com,REJECT
+DOMAIN,v3-ad.video.yximgs.com,REJECT
+DOMAIN,v3.gdt.qq.com,REJECT
+DOMAIN,video-ad.sm.cn,REJECT
+DOMAIN,vungle.com,REJECT
+DOMAIN,wbapp.uve.weibo.com,REJECT
+DOMAIN,webview.unityads.unity3d.com,REJECT
+DOMAIN,widgets.outbrain.com,REJECT
+DOMAIN,wildcard.moatads.com.edgekey.net,REJECT
+DOMAIN,win.gdt.qq.com,REJECT
+DOMAIN,wv.inner-active.mobi,REJECT
+DOMAIN,wxsnsad.tc.qq.com,REJECT
+DOMAIN,xc.gdt.qq.com,REJECT
+DOMAIN,yk-ssp-ad.cp31.ott.cibntv.net,REJECT
+DOMAIN,yk-ssp.ad.youku.com,REJECT
+DOMAIN,zeus.ad.xiaomi.com,REJECT
+DOMAIN,zjres-ad.kajicam.com,REJECT
+
+[URL Rewrite]
+^http://(?:118\.178\.168\.156|47\.111\.8\.123):8091/allOne\.php\?ad_name=[^&#]+(?:&|$) - reject
+^https?://img\.meituan\.net/(?:adunion|midas)/\w+\.(?:gif|jpg|jpg\.webp)$ - reject
+^https?://p\d+\.meituan\.net/(?:bizad|wmbanner)/\w+\.jpg(?:[?#]|$) - reject
+^https?://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/asa/ads_attribution(?:[/?#]|$) - reject
+^https?://optimus-ads\.amap\.com/uploadimg/[A-Za-z0-9_-]+\.gif(?:[?#]|$) - reject
+^https?://ma-adx\.ctrip\.com/_ma\.gif(?:\?|$) - reject
+
+[Map Local]
+^https?://sdk\.1rtb\.net/sdk/req_ad(?:\?|$) data-type=text data="" status-code=200
+^https?://mobads\.baidu\.com/cpro/ui/mads\.php(?:[/?#]|$) data-type=text data="" status-code=200
+^https://mi\.gdt\.qq\.com/gdt_mview\.fcg(?:[/?#]|$) data-type=text data="" status-code=200
+^https?://api-access\.pangolin-sdk-toutiao(?:1)?\.com/api/ad/ data-type=text data="" status-code=200
+^https?://adx(?:-cn)?\.anythinktech\.com/bid(?:[/?#]|$) data-type=text data="" status-code=200
+^https?://hc-ssp\.sm\.cn(?:/|$) data-type=text data="" status-code=200
+^https?://api-new\.app\.acfun\.cn/rest/app/flash/screen/ data-type=text data="" status-code=200
+^https?://tiebac\.baidu\.com/c/f/ad/getFeedAd$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://mime\.baidu\.com/v\d+/activity/advertisement(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://appwk\.baidu\.com/xpage/interface/wknaad(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://pan\.baidu\.com/rest/2\.0/pcs/ad(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://manga\.bilibili\.com/twirp/comic\.v\d+\.Comic/Flash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://app-gw\.csdn\.net/silkroad-api/api/v\d+/assemble/list/pub/channel/app_open_screen_ad(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://api\.douban\.com/v2/app_ads/splash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://api\.douban\.com/.+/common_ads\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://interface(?:3)?\.music\.163\.com/e?api/ad/(?:loading/(?:get|current)|get)(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://r\.inews\.qq\.com/(?:getFullScreenPic|getBannerAds|getSplash)(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://api\.weibo\.cn/\d+/ad/preload(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://boot\.biz\.weibo\.com/v\d+/ad/(?:preload|realtime)(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://m?api\.weibo\.(?:cn|com)/\d+/ad/weibointl\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://[a-z]+\.xiaohongshu\.com/api/sns/v\d+/system_service/splash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://[a-z]+\.xiaohongshu\.com/api/sns/v\d+/(?:tag/)?ads(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://(?:adse\.wsa|adse|adbehavior|xdcs-collector)\.ximalaya\.com/ data-type=text data="" status-code=200
+^https?://[a-zA-Z0-9.-]+\.ximalaya\.com/api/v\d+/adRealTime(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://api\.zhihu\.com/commercial_api(?:/|\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://app\.58\.com/api/home/(?:advertising|appadv)(?:/|\?|$) data-type=text data="" status-code=200
+^https?://app\.58\.com/api/home/invite/popupAdv(?:/|\?|$) data-type=text data="" status-code=200
+^https?://acs\.m\.taobao\.com/gw/mtop\.alibaba\.advertisementservice\.getadv/ data-type=text data="" status-code=200
+^https?://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(?:show|mshow)\.cn/ data-type=text data="" status-code=200
+^https?://acs\.m\.taobao\.com/gw/mtop\.damai\.mec\.popup\.get(?:/|\?|$) data-type=text data="" status-code=200
+^https?://acs\.m\.taobao\.com/gw/mtop\.fliggy\.crm\.screen\.(?:allresource|availablesplashstrategies)(?:/|\?|$) data-type=text data="" status-code=200
+^https?://guide-acs\.m\.taobao\.com/gw/mtop\.taobao\.wireless\.home\.splash\.awesome\.get(?:/|\?|$) data-type=text data="" status-code=200
+^https?://api\.m\.jd\.com/client\.action\?functionId=queryMaterialAdverts(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://(?:bdsp-x|dsp-x)\.jd\.com/adx/ data-type=text data="" status-code=200
+^https?://router-app-api\.jdcloud\.com/v\d+/board/routerAppSplash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://res\.kfc\.com\.cn/advertisement/ data-type=text data="" status-code=200
+^https?://dynamicad\.kfc\.com\.cn/api/app5/homepage/ai/popup(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://api\.(?:pinduoduo|yangkeduo)\.com/api/cappuccino/splash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://ccsp-egmas\.sf-express\.com/cx-app-base/base/app/ad/queryAdImages(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://shopic\.sf-express\.com/crm/mobile/common/flashscreen(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://ucmp\.sf-express\.com/proxy/operation-platform/info-flow-adver/query(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://amap-aos-info-nogw\.amap\.com/ws/aos/alimama(?:[/?#]|$) data-type=text data="" status-code=200
+^https?://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/aos/alimama/splash_screen(?:[/?#]|$) data-type=text data="" status-code=200
+^https?://newclient\.map\.baidu\.com/client/crossmarketing(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://m\.ctrip\.com/restapi/soa2/\d+/scjson/tripAds(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://homefront\.qunar\.com/front/splash/ad(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://client\.qunar\.com/pitcher-proxy\?qrt=p_splashAd(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+QidianAds = type=http-response, pattern=^https://magev6\.if\.qidian\.com/argus/api/(?:v4/client/getsplashscreen|v1/bookshelf/getHoverAdv)(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/688de824beaedb290d540d680aca745f373b1902/adblock/clean.js
+TiebaAds = type=http-response, pattern=^https://(?:tiebac|c\.tieba)\.baidu\.com/tiebaads/commonbatch(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/688de824beaedb290d540d680aca745f373b1902/adblock/clean.js
+AMapAds = type=http-response, pattern=^https://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/(?:valueadded/alimama/splash_screen|promotion-web/resource)(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/688de824beaedb290d540d680aca745f373b1902/adblock/clean.js
+
+[MITM]
+hostname = %APPEND% *.amap.com,*.xiaohongshu.com,*.ximalaya.com,acs.m.taobao.com,adx-cn.anythinktech.com,adx.anythinktech.com,api-access.pangolin-sdk-toutiao.com,api-access.pangolin-sdk-toutiao1.com,api-new.app.acfun.cn,api.douban.com,api.m.jd.com,api.pinduoduo.com,api.weibo.cn,api.weibo.com,api.yangkeduo.com,api.zhihu.com,app-gw.csdn.net,app.58.com,appwk.baidu.com,bdsp-x.jd.com,boot.biz.weibo.com,c.tieba.baidu.com,ccsp-egmas.sf-express.com,client.qunar.com,cn-acs.m.cainiao.com,dsp-x.jd.com,dynamicad.kfc.com.cn,guide-acs.m.taobao.com,hc-ssp.sm.cn,homefront.qunar.com,img.meituan.net,interface.music.163.com,interface3.music.163.com,m.ctrip.com,ma-adx.ctrip.com,magev6.if.qidian.com,manga.bilibili.com,mapi.weibo.cn,mapi.weibo.com,mi.gdt.qq.com,mime.baidu.com,mobads.baidu.com,newclient.map.baidu.com,p*.meituan.net,pan.baidu.com,r.inews.qq.com,res.kfc.com.cn,router-app-api.jdcloud.com,sdk.1rtb.net,shopic.sf-express.com,tiebac.baidu.com,ucmp.sf-express.com

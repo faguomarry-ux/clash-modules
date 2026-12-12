@@ -1,0 +1,32 @@
+#!name=去广告 · 购物与生活
+#!desc=淘宝、京东、顺丰、拼多多等。需要 HTTPS 解密。
+#!author=faguomarry-ux
+#!homepage=https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted 2026-12-12 from akiralereal/shadowrocket-toolkit f45de28fe932249503bf4d50a285884bc643ca94
+# Sources and notices: https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+
+[URL Rewrite]
+^https?://img\.meituan\.net/(?:adunion|midas)/\w+\.(?:gif|jpg|jpg\.webp)$ - reject
+^https?://p\d+\.meituan\.net/(?:bizad|wmbanner)/\w+\.jpg(?:[?#]|$) - reject
+
+[Map Local]
+^https?://app\.58\.com/api/home/(?:advertising|appadv)(?:/|\?|$) data-type=text data="" status-code=200
+^https?://app\.58\.com/api/home/invite/popupAdv(?:/|\?|$) data-type=text data="" status-code=200
+^https?://acs\.m\.taobao\.com/gw/mtop\.alibaba\.advertisementservice\.getadv/ data-type=text data="" status-code=200
+^https?://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(?:show|mshow)\.cn/ data-type=text data="" status-code=200
+^https?://acs\.m\.taobao\.com/gw/mtop\.damai\.mec\.popup\.get(?:/|\?|$) data-type=text data="" status-code=200
+^https?://acs\.m\.taobao\.com/gw/mtop\.fliggy\.crm\.screen\.(?:allresource|availablesplashstrategies)(?:/|\?|$) data-type=text data="" status-code=200
+^https?://guide-acs\.m\.taobao\.com/gw/mtop\.taobao\.wireless\.home\.splash\.awesome\.get(?:/|\?|$) data-type=text data="" status-code=200
+^https?://api\.m\.jd\.com/client\.action\?functionId=queryMaterialAdverts(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://(?:bdsp-x|dsp-x)\.jd\.com/adx/ data-type=text data="" status-code=200
+^https?://router-app-api\.jdcloud\.com/v\d+/board/routerAppSplash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://res\.kfc\.com\.cn/advertisement/ data-type=text data="" status-code=200
+^https?://dynamicad\.kfc\.com\.cn/api/app5/homepage/ai/popup(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://api\.(?:pinduoduo|yangkeduo)\.com/api/cappuccino/splash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://ccsp-egmas\.sf-express\.com/cx-app-base/base/app/ad/queryAdImages(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://shopic\.sf-express\.com/crm/mobile/common/flashscreen(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://ucmp\.sf-express\.com/proxy/operation-platform/info-flow-adver/query(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% acs.m.taobao.com,api.m.jd.com,api.pinduoduo.com,api.yangkeduo.com,app.58.com,bdsp-x.jd.com,ccsp-egmas.sf-express.com,cn-acs.m.cainiao.com,dsp-x.jd.com,dynamicad.kfc.com.cn,guide-acs.m.taobao.com,img.meituan.net,p*.meituan.net,res.kfc.com.cn,router-app-api.jdcloud.com,shopic.sf-express.com,ucmp.sf-express.com

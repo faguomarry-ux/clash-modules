@@ -1,0 +1,22 @@
+#!name=去广告 · 红果短剧补充包（实验）
+#!desc=搭配通用合并版或基础版加 SDK。需要 HTTPS 解密，若黑屏或续播异常请先停用本包。
+#!author=faguomarry-ux
+#!homepage=https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted 2026-12-12 from akiralereal/shadowrocket-toolkit f45de28fe932249503bf4d50a285884bc643ca94
+# Sources and notices: https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+
+[Rule]
+DOMAIN,ads3-normal.zijieapi.com,REJECT
+DOMAIN,ads5-normal.zijieapi.com,REJECT
+DOMAIN,p3-ad-sign.byteimg.com,REJECT
+DOMAIN,p6-ad-sign.byteimg.com,REJECT
+DOMAIN,p9-ad-sign.byteimg.com,REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,ads3-normal-lf.zijieapi.com)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,ads5-normal-lf.zijieapi.com)),REJECT
+
+[Map Local]
+^https://ads(?:3|5)-normal-lf\.zijieapi\.com(?::443)?/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% ads3-normal-lf.zijieapi.com,ads5-normal-lf.zijieapi.com
