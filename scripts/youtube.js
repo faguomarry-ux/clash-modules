@@ -171,8 +171,16 @@
   }
   let patch = {};
   try { patch = filter(); } catch (_) { reason = "解析失败"; }
-  if (typeof $argument !== "undefined" && $argument === "debug")
-    console.log("YouTube " + (schemas[endpoint] ? endpoint : "unknown") + " / " + format +
-      " / " + (Object.keys(patch).length ? "已过滤" + (removed ? " " + removed : "") : "已放行 " + reason));
+  if (typeof $argument !== "undefined" && $argument === "debug") {
+    const message = format + " / " + (Object.keys(patch).length ?
+      "已过滤" + (removed ? " " + removed : "") : "已放行 " + reason);
+    console.log("YouTube " + (schemas[endpoint] ? endpoint : "unknown") + " / " + message);
+    // Keep each endpoint separate so later browse responses cannot mask playback results.
+    if (endpoint === "player" || endpoint === "get_watch") {
+      try {
+        $persistentStore.write(JSON.stringify([Date.now(),message]), "faguomarry.yt21."+endpoint);
+      } catch (_) { /* A diagnostic failure must not drop the response. */ }
+    }
+  }
   $done(patch);
 })();
