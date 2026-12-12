@@ -1,9 +1,9 @@
 #!name=YouTube 去广告增强
-#!desc=本机过滤播放器及信息流广告，拦截广告统计。适用于 Clash iOS，需开启 HTTPS 解密。
+#!desc=片头广告排查版 2.0。默认对带 ack 的播放初始化请求尝试本机回退，播放异常可在设置中关闭。需 HTTPS 解密。
 #!author=faguomarry-ux
 #!homepage=https://github.com/faguomarry-ux/clash-modules
-#!arguments=日志:off
-#!arguments-desc=填 debug 可在日志中查看响应是否经过过滤，填 off 关闭。
+#!arguments=日志:off,播放回退:on
+#!arguments-desc=播放回退填 on 启用本机回退，填 off 恢复直接请求。若出现黑屏、缓冲或画中画异常请关闭。日志填 debug 显示处理阶段，排查完改回 off。
 
 [Rule]
 AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,youtubei.googleapis.com)),REJECT
@@ -18,8 +18,9 @@ AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,s.youtube.com)),REJECT
 ^https://[\w-]+\.googlevideo\.com/(?!videoplayback(?:[/?]|$)|dclk_video_ads|initplayback)[^?]*\?(?:[^#]*&)?oad(?:[=&]|$) - reject
 
 [Script]
-YouTubeApp = type=http-response, pattern=^https://youtubei\.googleapis\.com/youtubei/v1/(?:player|get_watch|browse|next|search|reel/reel_watch_sequence)/?(?:[?#]|$), requires-body=true, binary-body-mode=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/45f21ee45b0091a94bb4fbc751229719d6da0fe9/scripts/youtube.js, argument={{{日志}}}
-YouTubeWeb = type=http-response, pattern=^https://(?:www|m)\.youtube\.com/youtubei/v1/(?:player|get_watch|browse|next|search|reel/reel_watch_sequence)/?(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/45f21ee45b0091a94bb4fbc751229719d6da0fe9/scripts/youtube.js, argument={{{日志}}}
+YouTubeInit = type=http-request, pattern=^https?://[\w-]+\.googlevideo\.com(?::443)?/initplayback/?\?(?:[^#]*&)?ack(?:[=&]|$), timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/b4a7e371e4da59565f7e3454573edb7dd3c1c96c/scripts/youtube-init.js, argument={{{播放回退}}}|{{{日志}}}
+YouTubeApp = type=http-response, pattern=^https://youtubei\.googleapis\.com(?::443)?/youtubei/v1/(?:player|get_watch|browse|next|search|reel/reel_watch_sequence)/?(?:[?#]|$), requires-body=true, binary-body-mode=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/b4a7e371e4da59565f7e3454573edb7dd3c1c96c/scripts/youtube.js, argument={{{日志}}}
+YouTubeWeb = type=http-response, pattern=^https://(?:www|m)\.youtube\.com/youtubei/v1/(?:player|get_watch|browse|next|search|reel/reel_watch_sequence)/?(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/b4a7e371e4da59565f7e3454573edb7dd3c1c96c/scripts/youtube.js, argument={{{日志}}}
 
 [MITM]
 hostname = %APPEND% youtubei.googleapis.com,www.youtube.com,m.youtube.com,s.youtube.com,-redirector*.googlevideo.com,*.googlevideo.com

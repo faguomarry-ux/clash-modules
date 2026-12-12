@@ -37,3 +37,59 @@ for(const x of [null,"{bad","abc","{}",Uint8Array.from(keep),Uint8Array.of(58,0,
   assert.equal(run("player",x),undefined);
 assert.equal(run("player",Uint8Array.from(player),500),undefined);
 console.log(count+" response cases and URL checks passed");
+
+// Check pinned script URLs and the exact request selector used by Clash.
+const getGit = require("node:child_process").execFileSync;
+const pins = [...moduleText.matchAll(/script-path=https:\/\/raw\.githubusercontent\.com\/faguomarry-ux\/clash-modules\/([a-f0-9]{40})\/(scripts\/[\w-]+\.js)/g)];
+assert.equal(pins.length,3);
+for (const [,rev,file] of pins) assert.equal(getGit("git",["show",rev+":"+file],{encoding:"utf8"}),fs.readFileSync(file,"utf8").replaceAll("\r",""));
+const initLine = moduleText.split(/\r?\n/).find(l=>l.startsWith("YouTubeInit = type=http-request"));
+const initPattern = new RegExp(initLine.match(/pattern=([^,]+)/)[1]);
+const init = new vm.Script(fs.readFileSync("scripts/youtube-init.js","utf8"));
+const prefix="https://rr1---sn-test.googlevideo.com";
+function start(url,mode="on",log="debug") {
+  const calls=[],logs=[];
+  const arg=initLine.split("argument=")[1].replace("{{{播放回退}}}",mode).replace("{{{日志}}}",log);
+  init.runInNewContext({$argument:arg,$request:{url},console:{log:x=>logs.push(x)},$done:x=>calls.push(x)});
+  assert.equal(calls.length,1);
+  assert.equal(logs.length,log==="debug"?1:0);
+  assert(!logs.join("").includes("private"));
+  return calls[0];
+}
+for(const path of ["/initplayback?ack=1","/initplayback?x=private&ack=1&n=3",":443/initplayback/?ack"]){
+  const url=prefix+path;
+  assert(initPattern.test(url));
+  const patch=start(url);
+  assert.equal(patch.response.status,200);
+  assert.equal(patch.response.body,"");
+  assert.equal(patch.url,undefined);
+  assert.equal(Object.keys(start(url,"off","off")).length,0);
+}
+for(const path of ["/videoplayback?ack=1","/initplayback?foo=ack","/initplayback?tracking=1","/initplayback?acknowledge=1",
+  "/initplayback?oad=1","/dclk_video_ads?ack=1",".evil/initplayback?ack=1"]){
+  assert(!initPattern.test(prefix+path));
+  assert.equal(Object.keys(start(prefix+path)).length,0);
+}
+const tracking=[...f(1,[8,1]),...f(18,[8,2])];
+const withAds=[...player,...f(9,tracking)];
+const withoutAds=[...keep,...f(9,f(1,[8,1]))];
+for (const [ep,path] of [["player",[]],["get_watch",[1,2]]]) {
+  const input=nest(path,withAds),expected=nest(path,withoutAds);
+  for(const [key,body] of [["body",input],["bodyBytes",Uint8Array.from(input).buffer],["body",Buffer.from([99,...input,99]).subarray(1,-1)]]) {
+    const calls=[],logs=[];
+    const url="https://youtubei.googleapis.com:443/youtubei/v1/"+ep+"?key=private";
+    assert.equal(patterns.filter(p=>p.test(url)).length,1);
+    script.runInNewContext({$argument:"debug",console:{log:x=>logs.push(x)},$request:{url},
+      $response:{[key]:body,statusCode:200},$done:x=>calls.push(x)});
+    assert.equal(calls.length,1);
+    assert.deepEqual([...new Uint8Array(calls[0][key])],expected);
+    assert.match(logs[0],/已过滤 3$/);
+    assert(!logs[0].includes("private"));
+  }
+}
+const bytes=Buffer.from('{"adPlacements":[1],"videoDetails":{"title":"保留"}}');
+const calls=[];
+script.runInNewContext({TextDecoder,TextEncoder,$request:{url:"https://youtubei.googleapis.com/youtubei/v1/player"},
+  $response:{body:bytes},$done:x=>calls.push(x)});
+assert.deepEqual(JSON.parse(Buffer.from(calls[0].body).toString()),{videoDetails:{title:"保留"}});
+console.log("Playback bootstrap, bypass, pin, metadata, binary and debug checks passed");
