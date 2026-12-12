@@ -1,0 +1,31 @@
+#!name=去广告 · 红果短剧（实验）（独立版）
+#!desc=含共享广告 SDK 规则，可能影响其他应用的激励广告或续播。需 HTTPS 解密。可单独安装。
+#!author=faguomarry-ux
+#!homepage=https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted 2026-12-12 from akiralereal/shadowrocket-toolkit f45de28fe932249503bf4d50a285884bc643ca94
+# Sources and notices: https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+
+[Rule]
+DOMAIN,ads3-normal.zijieapi.com,REJECT
+DOMAIN,ads5-normal.zijieapi.com,REJECT
+DOMAIN,p3-ad-sign.byteimg.com,REJECT
+DOMAIN,p6-ad-sign.byteimg.com,REJECT
+DOMAIN,p9-ad-sign.byteimg.com,REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,ads3-normal-lf.zijieapi.com)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,ads5-normal-lf.zijieapi.com)),REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao2.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao3.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao4.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao5.com,REJECT
+DOMAIN,gromore.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,lf3-ad-union-sdk.pglstatp-toutiao.com,REJECT
+DOMAIN,lf6-ad-union-sdk.pglstatp-toutiao.com,REJECT
+
+[Map Local]
+^https://ads(?:3|5)-normal-lf\.zijieapi\.com(?::443)?/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://api-access\.pangolin-sdk-toutiao(?:1)?\.com/api/ad/ data-type=text data="" status-code=200
+
+[MITM]
+hostname = %APPEND% ads3-normal-lf.zijieapi.com,ads5-normal-lf.zijieapi.com,api-access.pangolin-sdk-toutiao.com,api-access.pangolin-sdk-toutiao1.com

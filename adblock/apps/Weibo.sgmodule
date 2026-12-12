@@ -1,0 +1,25 @@
+#!name=去广告 · 微博（独立版）
+#!desc=需 HTTPS 解密。可单独安装。
+#!author=faguomarry-ux
+#!homepage=https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted 2026-12-12 from akiralereal/shadowrocket-toolkit f45de28fe932249503bf4d50a285884bc643ca94
+# Sources and notices: https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+
+[Rule]
+DOMAIN,ad.weibo.com,REJECT
+DOMAIN,adimg.uve.weibo.com,REJECT
+DOMAIN,adstrategy.biz.weibo.com,REJECT
+DOMAIN,bootpreload.uve.weibo.com,REJECT
+DOMAIN,sdkaction.biz.weibo.com,REJECT
+DOMAIN,sdkapp.uve.weibo.com,REJECT
+DOMAIN,sdkmonitor.biz.weibo.com,REJECT
+DOMAIN,wbapp.uve.weibo.com,REJECT
+
+[Map Local]
+^https?://api\.weibo\.cn/\d+/ad/preload(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://boot\.biz\.weibo\.com/v\d+/ad/(?:preload|realtime)(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://m?api\.weibo\.(?:cn|com)/\d+/ad/weibointl\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% api.weibo.cn,api.weibo.com,boot.biz.weibo.com,mapi.weibo.cn,mapi.weibo.com

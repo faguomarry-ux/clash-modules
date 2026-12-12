@@ -1,0 +1,13 @@
+#!name=去广告 · 百度地图（独立版）
+#!desc=需 HTTPS 解密。可单独安装。
+#!author=faguomarry-ux
+#!homepage=https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted 2026-12-12 from akiralereal/shadowrocket-toolkit f45de28fe932249503bf4d50a285884bc643ca94
+# Sources and notices: https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+
+[Map Local]
+^https?://newclient\.map\.baidu\.com/client/crossmarketing(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% newclient.map.baidu.com

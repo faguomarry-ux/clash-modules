@@ -1,0 +1,21 @@
+#!name=去广告 · 高德地图（独立版）
+#!desc=需 HTTPS 解密。可单独安装。
+#!author=faguomarry-ux
+#!homepage=https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted 2026-12-12 from akiralereal/shadowrocket-toolkit f45de28fe932249503bf4d50a285884bc643ca94
+# Sources and notices: https://github.com/faguomarry-ux/clash-modules/tree/main/adblock
+
+[URL Rewrite]
+^https?://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/asa/ads_attribution(?:[/?#]|$) - reject
+^https?://optimus-ads\.amap\.com/uploadimg/[A-Za-z0-9_-]+\.gif(?:[?#]|$) - reject
+
+[Map Local]
+^https?://amap-aos-info-nogw\.amap\.com/ws/aos/alimama(?:[/?#]|$) data-type=text data="" status-code=200
+^https?://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/aos/alimama/splash_screen(?:[/?#]|$) data-type=text data="" status-code=200
+
+[Script]
+AMapAds = type=http-response, pattern=^https://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/(?:valueadded/alimama/splash_screen|promotion-web/resource)(?:[?#]|$), requires-body=true, timeout=5, script-path=https://raw.githubusercontent.com/faguomarry-ux/clash-modules/688de824beaedb290d540d680aca745f373b1902/adblock/clean.js
+
+[MITM]
+hostname = %APPEND% *.amap.com

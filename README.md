@@ -1,6 +1,24 @@
 # Clash iPhone 模块与 HTTPS 解密指南
 
-## 通用去广告 · Clash iPhone
+## 独立去广告 · 每个应用一条订阅
+
+**[打开全部 48 个独立订阅](adblock/apps/README.md)**。每个应用可以单独安装、更新和停用。只用 YouTube 就只添加下面这一条，已经安装的用户无需更换地址。
+
+```text
+https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/YouTube.sgmodule
+```
+
+在 Clash → 配置中心 → 模块 → ⊕ → 链接 中粘贴地址。YouTube 的 App 和网页过滤共用一个模块，脚本由 Clash 自动加载。其他应用从下表长按名称复制订阅链接。
+
+| 应用 | 应用 | 应用 |
+| --- | --- | --- |
+| [微博](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/Weibo.sgmodule) | [小红书](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/Xiaohongshu.sgmodule) | [网易云音乐](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/NetEaseMusic.sgmodule) |
+| [高德地图](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/AMap.sgmodule) | [淘宝](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/Taobao.sgmodule) | [京东](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/JD.sgmodule) |
+| [百度贴吧](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/Tieba.sgmodule) | [起点读书](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/Qidian.sgmodule) | [红果短剧（实验）](https://raw.githubusercontent.com/faguomarry-ux/clash-modules/main/adblock/apps/Hongguo.sgmodule) |
+
+若从合并版切换到独立版，先停用规则重叠的合并版、基础版、分类包和红果补充包。域名规则也可能影响访问相同主机的其他应用。VPN 兼容模块仍可独立使用。
+
+## 可选方案 · 通用去广告
 
 **已经开启 HTTPS 解密**，希望一次安装，可直接复制通用合并版地址。
 

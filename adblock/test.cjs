@@ -82,3 +82,36 @@ for(const [p,b,expected] of [
     assert.equal(run(p,v),undefined);
 }
 console.log("AdBlock: merged/split parity, routing, URLs, pinned JS, JSON and pass-through checks passed");
+
+const catalog=read("apps/README.md");
+const subscriptions=[...catalog.matchAll(/https:\/\/raw\.githubusercontent\.com\/faguomarry-ux\/clash-modules\/main\/([^\s)]+\.sgmodule)/g)].map(m=>m[1]);
+assert.equal(subscriptions.length,48);
+assert.equal(new Set(subscriptions).size,48);
+assert(subscriptions.includes("YouTube.sgmodule"));
+const names=fs.readdirSync("apps").filter(x=>x.endsWith(".sgmodule"));
+assert.equal(names.length,47);
+const individual=[];
+for(const name of names) {
+  assert(subscriptions.includes("adblock/apps/"+name),name);
+  const text=read("apps/"+name);
+  assert.doesNotMatch(text,/youtube|googlevideo|\.sgmodule|skip-proxy/i);
+  const app=parse("apps/"+name.slice(0,-9));
+  assert(app.rules.length+app.patterns.length+app.scripts.length>0,name);
+  assert.equal(app.hosts.length>0,app.scripts.length>0||app.patterns.some(p=>!p.startsWith("^http://")),name);
+  for(const k of Object.keys(app)) for(const item of app[k]) {
+    assert(all[k].includes(item)||hg[k].includes(item),name+" "+item);
+  }
+  if(name!=="Hongguo.sgmodule") individual.push(app);
+}
+const hong=parse("apps/Hongguo");
+for(const k of Object.keys(hg)) for(const item of hg[k]) assert(hong[k].includes(item));
+assert.equal(hong.rules.length,15);
+assert.equal(hong.patterns.length,2);
+for(const key of ["patterns","scripts"]) {
+  const expected=all[key].filter(line=>!parts[1][key].includes(line));
+  assert.deepEqual(individual.flatMap(app=>app[key]).sort(),expected.sort());
+}
+assert.deepEqual(parse("apps/Xiaohongshu").hosts,["*.xiaohongshu.com"]);
+assert.deepEqual(parse("apps/AMap").hosts,["*.amap.com"]);
+assert.deepEqual(parse("apps/Taobao").hosts,["acs.m.taobao.com","guide-acs.m.taobao.com"]);
+console.log("48 standalone subscriptions verified");
